@@ -1,7 +1,10 @@
 import { motion } from "framer-motion";
+import { useGoToContact } from "@/hooks/use-go-to-contact";
 import { CheckCircle2, FileText, Phone, DollarSign, Calendar } from "lucide-react";
 
 const HowItWorks = () => {
+  const goToContact = useGoToContact();
+
   const steps = [
     {
       icon: FileText,
@@ -11,20 +14,20 @@ const HowItWorks = () => {
     },
     {
       icon: Phone,
-      title: "We'll Contact You Within 24 Hours",
+      title: "We'll Contact You Within 48 Hours",
       description: "A real person will reach out to discuss your situation",
       color: "text-navy-600",
     },
     {
       icon: DollarSign,
-      title: "Receive Your Fair Cash Offer",
-      description: "No obligation, no pressure - just a straightforward offer",
+      title: "Receive a Cash Offer",
+      description: "If we can make an offer, there is no obligation to accept it",
       color: "text-navy-600",
     },
     {
       icon: Calendar,
-      title: "Close on Your Timeline",
-      description: "Choose the closing date that works best for you",
+      title: "Agree on a Closing Date",
+      description: "We'll work out a date with you. Timing depends on title work",
       color: "text-navy-600",
     },
   ];
@@ -56,7 +59,7 @@ const HowItWorks = () => {
 
   // Icon animation
   const iconVariants = {
-    hidden: { scale: 0, rotate: -180 },
+    hidden: { scale: 0.9 },
     visible: {
       scale: 1,
       rotate: 0,
@@ -97,14 +100,14 @@ const HowItWorks = () => {
           initial={{ opacity: 0, y: -20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          viewport={{ once: false }}
+          viewport={{ once: true }}
           className="text-center mb-16"
         >
           <h2 className="mb-4">
             How It Works
           </h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            A simple, straightforward process to get your home sold fast
+            A simple, straightforward process to sell your home as-is
           </p>
         </motion.div>
 
@@ -114,7 +117,7 @@ const HowItWorks = () => {
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: false, margin: "-100px" }}
+          viewport={{ once: true, margin: "-100px" }}
         >
           {steps.map((step, index) => {
             const Icon = step.icon;
@@ -132,10 +135,10 @@ const HowItWorks = () => {
                   initial="hidden"
                   whileInView="visible"
                   whileHover="hover"
-                  viewport={{ once: false }}
+                  viewport={{ once: true }}
                   aria-hidden="true"
                 >
-                  <div className="w-12 h-12 rounded-full flex items-center justify-center text-white font-bold text-lg shadow-lg" style={{ backgroundColor: '#277AA1' }}>
+                  <div className="w-12 h-12 rounded-full flex items-center justify-center text-white font-bold text-lg shadow-lg" style={{ backgroundColor: 'hsl(var(--trust-blue))' }}>
                     {index + 1}
                   </div>
                 </motion.div>
@@ -153,7 +156,7 @@ const HowItWorks = () => {
                     initial="hidden"
                     whileInView="visible"
                     whileHover="hover"
-                    viewport={{ once: false }}
+                    viewport={{ once: true }}
                   >
                     <Icon className={`w-12 h-12 ${step.color}`} strokeWidth={1.5} aria-hidden="true" />
                   </motion.div>
@@ -164,7 +167,7 @@ const HowItWorks = () => {
                     initial={{ opacity: 0 }}
                     whileInView={{ opacity: 1 }}
                     transition={{ delay: 0.4 + index * 0.15, duration: 0.6 }}
-                    viewport={{ once: false }}
+                    viewport={{ once: true }}
                   >
                     {step.title}
                   </motion.h3>
@@ -175,7 +178,7 @@ const HowItWorks = () => {
                     initial={{ opacity: 0 }}
                     whileInView={{ opacity: 1 }}
                     transition={{ delay: 0.5 + index * 0.15, duration: 0.6 }}
-                    viewport={{ once: false }}
+                    viewport={{ once: true }}
                   >
                     {step.description}
                   </motion.p>
@@ -200,20 +203,20 @@ const HowItWorks = () => {
           className="text-center mt-16"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.8, duration: 0.6 }}
-          viewport={{ once: false }}
+          transition={{ duration: 0.3 }}
+          viewport={{ once: true }}
         >
           <p className="text-muted-foreground mb-6">
-            Ready to get started? It's as easy as 1, 2, 3, 4!
+            Ready to start? Tell us about your house.
           </p>
           <motion.button
             type="button"
-            className="px-8 py-3 bg-secondary text-secondary-foreground rounded-lg font-semibold hover:bg-secondary/90 transition-colors"
+            className="px-8 min-h-[56px] bg-secondary text-secondary-foreground rounded-lg font-semibold hover:bg-secondary/90 transition-colors"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
+            onClick={goToContact}
           >
-            Start Your Process
+            Request a Cash Offer
           </motion.button>
         </motion.div>
       </div>

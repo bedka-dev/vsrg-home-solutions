@@ -37,33 +37,16 @@ export const FormIcon = () => (
 );
 
 export const PhoneIcon = () => (
-  <svg viewBox="0 0 64 64" fill="none" className="w-full h-full">
+  <svg viewBox="0 0 24 24" fill="none" className="w-full h-full">
     <motion.path
-      d="M14 24c0-5.523 4.477-10 10-10h16c5.523 0 10 4.477 10 10v16c0 5.523-4.477 10-10 10H24c-5.523 0-10-4.477-10-10V24z"
+      d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
       stroke="currentColor"
-      strokeWidth="2.5"
+      strokeWidth="1"
+      strokeLinecap="round"
+      strokeLinejoin="round"
       initial={{ pathLength: 0 }}
       animate={{ pathLength: 1 }}
       transition={{ duration: 1, delay: 0.2 }}
-    />
-    <motion.circle
-      cx="32"
-      cy="32"
-      r="8"
-      stroke="currentColor"
-      strokeWidth="2.5"
-      initial={{ scale: 0 }}
-      animate={{ scale: 1 }}
-      transition={{ duration: 0.5, delay: 0.8, type: "spring" }}
-    />
-    <motion.path
-      d="M44 12l4-4M48 16l4-4M52 12l-4-4"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: [0, 1, 0] }}
-      transition={{ duration: 1.5, repeat: Infinity, delay: 1.2 }}
     />
   </svg>
 );

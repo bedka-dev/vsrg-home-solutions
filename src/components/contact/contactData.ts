@@ -1,6 +1,4 @@
-export const PHONE_NUMBER = "(972) 211-0909";
-export const PHONE_TEL = "tel:9722110909";
-export const EMAIL = "info@victoryspringsrg.com";
+export { PHONE_NUMBER, PHONE_TEL, EMAIL } from "@/lib/business";
 
 export const serviceAreas = [
   "Dallas",

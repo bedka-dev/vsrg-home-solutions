@@ -16,7 +16,7 @@ const CTAButtons = ({ variant = "light" }: CTAButtonsProps) => {
         darkBackground={isDark}
       />
       <PrimaryCTA
-        text="Get My Cash Offer"
+        text="Request a Cash Offer"
         size="medium"
         showArrow
       />

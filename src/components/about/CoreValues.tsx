@@ -6,12 +6,12 @@ const CoreValues = () => {
     {
       icon: Heart,
       title: "Family Focus",
-      description: "Every homeowner we work with becomes part of our extended family. Your success is our success. We treat your situation with the care we'd want for our own.",
+      description: "We treat your situation with the care we'd want for our own family.",
     },
     {
       icon: Handshake,
       title: "Integrity First",
-      description: "We believe in complete transparency. You'll always know exactly how we calculated our offer and what to expect at closing. No hidden fees, ever.",
+      description: "Ask us how we reached our offer and what happens at closing. Read the agreement carefully, and take the time you need before you sign.",
     },
     {
       icon: MapPin,
@@ -51,7 +51,7 @@ const CoreValues = () => {
           initial={{ opacity: 0, y: -20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          viewport={{ once: false }}
+          viewport={{ once: true }}
         >
           <h2 className="mb-4">
             Our Core Values
@@ -66,7 +66,7 @@ const CoreValues = () => {
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: false, margin: "-100px" }}
+          viewport={{ once: true, margin: "-100px" }}
         >
           {values.map((value, index) => {
             const Icon = value.icon;
@@ -79,7 +79,7 @@ const CoreValues = () => {
                 transition={{ duration: 0.3 }}
               >
                 <div className="mb-4">
-                  <Icon className="w-10 h-10 text-secondary" />
+                  <Icon className="w-10 h-10 text-trust-blue" aria-hidden="true" />
                 </div>
                 <h3 className="text-2xl font-bold text-primary mb-3">
                   {value.title}

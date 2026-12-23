@@ -96,20 +96,20 @@ const StepCard = ({ step, index }: StepCardProps) => {
         </motion.div>
 
         {/* Content */}
-        <motion.h3
+        <motion.h2
           initial={{ opacity: 0, x: -20 }}
           animate={isInView ? { opacity: 1, x: 0 } : {}}
           transition={{ duration: 0.5, delay: index * 0.15 + 0.5 }}
           className="text-xl font-bold text-white mb-3 leading-tight"
         >
           {step.title}
-        </motion.h3>
+        </motion.h2>
 
         <motion.p
           initial={{ opacity: 0 }}
           animate={isInView ? { opacity: 1 } : {}}
           transition={{ duration: 0.5, delay: index * 0.15 + 0.6 }}
-          className="text-white/60 leading-relaxed"
+          className="text-white/85 leading-relaxed"
         >
           {step.description}
         </motion.p>

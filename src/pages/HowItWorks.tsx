@@ -1,10 +1,16 @@
 import { motion } from "framer-motion";
 import { useRef } from "react";
 import Layout from "@/components/common/Layout";
+import { usePageMeta } from "@/hooks/use-page-meta";
 import CTAButtons from "@/components/common/CTAButtons";
 import { steps, StepCard, FloatingElement } from "@/components/how-it-works";
 
 const HowItWorks = () => {
+  usePageMeta({
+    title: "How Selling Your House to Us Works | Victory Springs",
+    description:
+      "From a short form to closing in four steps. No listing, no repairs and no obligation. See how we buy houses in Dallas-Fort Worth.",
+  });
   const sectionRef = useRef(null);
 
   return (
@@ -13,7 +19,7 @@ const HowItWorks = () => {
         {/* Hero Section with Steps */}
         <section
           ref={sectionRef}
-          className="relative pt-32 pb-24 lg:pb-32 overflow-hidden"
+          className="relative pt-28 md:pt-32 pb-24 lg:pb-32 overflow-hidden"
           style={{
             background:
               "linear-gradient(180deg, #0a0f1a 0%, #111827 50%, #0a0f1a 100%)",
@@ -56,7 +62,7 @@ const HowItWorks = () => {
           <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             {/* Hero Header */}
             <motion.div
-              className="text-center mb-20 mt-12"
+              className="text-center mb-12 md:mb-20 md:mt-12"
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
@@ -64,9 +70,9 @@ const HowItWorks = () => {
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-white">
                 Selling Your Home Made Simple
               </h1>
-              <p className="text-xl text-white/70 leading-relaxed max-w-3xl mx-auto">
-                No agents, no fees, no stress. Our straightforward process gets
-                you from first contact to closing in just four simple steps.
+              <p className="text-xl text-white/85 leading-relaxed max-w-3xl mx-auto">
+                Sell directly, without listing. Our process takes you from first
+                contact to closing in four steps.
               </p>
             </motion.div>
 
@@ -87,16 +93,16 @@ const HowItWorks = () => {
               initial={{ opacity: 0, y: -20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              viewport={{ once: false }}
+              viewport={{ once: true }}
             >
               <h2 className="mb-6">Why Choose Our Process?</h2>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
                 {[
                   {
-                    title: "No Hidden Fees",
+                    title: "No Agent Commission",
                     description:
-                      "Zero commissions, no closing costs, no surprises",
+                      "We don't charge you an agent commission",
                   },
                   {
                     title: "Sell As-Is",
@@ -104,9 +110,9 @@ const HowItWorks = () => {
                       "No repairs, cleaning, or staging required",
                   },
                   {
-                    title: "You Choose the Date",
+                    title: "A Date That Works",
                     description:
-                      "Close in 7 days or 7 months—your timeline",
+                      "We'll agree on a closing date with you",
                   },
                 ].map((item, idx) => (
                   <motion.div
@@ -114,7 +120,7 @@ const HowItWorks = () => {
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ delay: idx * 0.1, duration: 0.6 }}
-                    viewport={{ once: false }}
+                    viewport={{ once: true }}
                     className="bg-card rounded-lg p-6 shadow-medium"
                   >
                     <h3 className="text-xl font-bold text-primary mb-2">
@@ -136,7 +142,7 @@ const HowItWorks = () => {
               initial={{ opacity: 0, y: -20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              viewport={{ once: false }}
+              viewport={{ once: true }}
             >
               <h2 className="text-center mb-12">Common Questions</h2>
 
@@ -145,12 +151,12 @@ const HowItWorks = () => {
                   {
                     question: "How do you determine your offer price?",
                     answer:
-                      "We analyze current market conditions, recent comparable sales in your area, and your home's condition to present a fair, competitive cash offer.",
+                      "We look at your home's condition, the work it needs and recent local sales. You're welcome to ask us how we reached our offer.",
                   },
                   {
                     question: "Are there any fees or commissions?",
                     answer:
-                      "Absolutely not. There are no agent commissions, no closing costs, and no hidden fees. The offer we make is the amount you receive.",
+                      "We don't charge you an agent commission. The purchase agreement will say who pays which closing costs. Any mortgage, liens or property taxes you owe are normally paid from the sale price at closing.",
                   },
                   {
                     question: "What if my house needs major repairs?",
@@ -163,7 +169,7 @@ const HowItWorks = () => {
                     initial={{ opacity: 0, x: -20 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     transition={{ delay: idx * 0.1, duration: 0.5 }}
-                    viewport={{ once: false }}
+                    viewport={{ once: true }}
                     className="bg-card rounded-lg p-6 shadow-medium"
                   >
                     <h3 className="text-lg font-bold text-primary mb-2">
@@ -185,12 +191,11 @@ const HowItWorks = () => {
               initial={{ opacity: 0, y: -20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              viewport={{ once: false }}
+              viewport={{ once: true }}
             >
               <h2 className="mb-6">Ready to Get Started?</h2>
               <p className="text-lg text-foreground mb-12">
-                Take the first step today. Fill out our simple form and receive
-                your no-obligation cash offer within 24 hours.
+                Fill out our simple form and we'll call you within 48 hours.
               </p>
 
               <CTAButtons variant="light" />

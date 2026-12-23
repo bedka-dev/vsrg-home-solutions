@@ -15,7 +15,7 @@ const ServiceAreasBadge = () => {
           </span>
         ))}
         <span className="px-3 py-1 text-xs rounded-full bg-secondary text-secondary-foreground font-medium">
-          + All DFW
+          + More of DFW
         </span>
       </div>
     </Card>

@@ -15,7 +15,7 @@ export const steps: Step[] = [
     icon: FormIcon,
     title: "Fill Out Our Simple Form",
     description:
-      "Tell us about your property and situation. Takes less than 60 seconds, and there's absolutely no obligation.",
+      "Tell us about your property and situation. It takes a few minutes, and there's no obligation.",
     accent: "#3B82F6",
     bgPattern:
       "radial-gradient(circle at 20% 80%, rgba(59, 130, 246, 0.15) 0%, transparent 50%)",
@@ -23,7 +23,7 @@ export const steps: Step[] = [
   {
     number: "02",
     icon: PhoneIcon,
-    title: "We'll Contact You Within 24 Hours",
+    title: "We'll Contact You Within 48 Hours",
     description:
       "Our team will call to learn more about your home and schedule a convenient time to visit.",
     accent: "#EAB308",
@@ -33,9 +33,9 @@ export const steps: Step[] = [
   {
     number: "03",
     icon: HomeCheckIcon,
-    title: "Receive Your Fair Cash Offer",
+    title: "Receive a Cash Offer",
     description:
-      "After visiting your property, we'll present a no-obligation cash offer based on current market conditions.",
+      "After visiting your property, we'll tell you whether we can make a no-obligation cash offer.",
     accent: "#3B82F6",
     bgPattern:
       "radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.15) 0%, transparent 50%)",
@@ -43,9 +43,9 @@ export const steps: Step[] = [
   {
     number: "04",
     icon: KeysIcon,
-    title: "Close on Your Timeline",
+    title: "Agree on a Closing Date",
     description:
-      "Choose your closing date—whether that's 7 days or 7 months. We work around your schedule.",
+      "We'll agree on a closing date with you. It can be as soon as two weeks, depending on title work.",
     accent: "#EAB308",
     bgPattern:
       "radial-gradient(circle at 80% 80%, rgba(234, 179, 8, 0.15) 0%, transparent 50%)",

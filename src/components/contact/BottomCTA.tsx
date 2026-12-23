@@ -29,7 +29,7 @@ const BottomCTA = () => {
             {PHONE_NUMBER}
           </a>
           <p className="mt-6 text-primary-foreground/60 text-sm">
-            Mon-Fri 9am-6pm • No obligation • 100% confidential
+            Mon-Fri 9am-6pm • No obligation
           </p>
         </motion.div>
       </div>
