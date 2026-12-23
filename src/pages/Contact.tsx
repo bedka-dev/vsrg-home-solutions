@@ -8,6 +8,8 @@ import {
   parseAddressString,
   PhoneCard,
   ContactInfoCard,
+  ServiceAreaMap,
+  ServiceAreasBadge,
   WhatHappensNext,
   BottomCTA,
 } from "@/components/contact";
@@ -16,7 +18,7 @@ const Contact = () => {
   usePageMeta({
     title: "Request a Cash Offer | Victory Springs Realty Group",
     description:
-      "Tell us about your Texas property and we'll call you within 48 hours, or call us at (972) 211-0909.",
+      "Tell us about your DFW property and we'll call you within 48 hours, or call us at (972) 211-0909.",
   });
   const [searchParams] = useSearchParams();
   const formRef = useRef<HTMLDivElement>(null);
@@ -85,6 +87,8 @@ const Contact = () => {
               <motion.div className="lg:col-span-2 space-y-6" variants={itemVariants}>
                 <PhoneCard />
                 <ContactInfoCard />
+                <ServiceAreaMap />
+                <ServiceAreasBadge />
               </motion.div>
 
               {/* Right Column - Contact Form (first on mobile) */}

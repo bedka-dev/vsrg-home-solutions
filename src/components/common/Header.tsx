@@ -14,7 +14,7 @@ interface HeaderProps {
 }
 
 const Header = ({ transparent = false, mobileMenuOpen, setMobileMenuOpen }: HeaderProps) => {
-  const [hasScrolled, setHasScrolled] = useState(!transparent);
+  const [pastTop, setPastTop] = useState(false);
   const [hasFocus, setHasFocus] = useState(false);
   const [solutionsOpen, setSolutionsOpen] = useState(false);
   const [mobileSolutionsOpen, setMobileSolutionsOpen] = useState(false);
@@ -26,7 +26,7 @@ const Header = ({ transparent = false, mobileMenuOpen, setMobileMenuOpen }: Head
   const scrolledDown = useHideOnScroll();
 
   // An open mobile menu always gets the solid background, so links stay readable over the hero
-  const isScrolled = hasScrolled || mobileMenuOpen;
+  const isScrolled = !transparent || pastTop || mobileMenuOpen;
   // Mobile only (see lg: override below). Never hide while the menu is open or keyboard focus is inside.
   const isHidden = scrolledDown && !mobileMenuOpen && !hasFocus;
 
@@ -34,21 +34,14 @@ const Header = ({ transparent = false, mobileMenuOpen, setMobileMenuOpen }: Head
   const isSolutionsActive = () => ['/challenges', '/how-it-works', '/locations'].includes(location.pathname);
 
 
-  // Add scroll listener to change header background (only if transparent mode)
+  // Past the top of the page the bar gets its solid background and, on desktop, a slimmer height
   useEffect(() => {
-    if (!transparent) {
-      setHasScrolled(true); // Always show solid background
-      return;
-    }
-
-    const handleScroll = () => {
-      setHasScrolled(window.scrollY > 50);
-    };
+    const handleScroll = () => setPastTop(window.scrollY > 50);
 
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, [transparent]);
+  }, []);
 
   // Close dropdown when clicking outside
   useEffect(() => {
@@ -104,36 +97,15 @@ const Header = ({ transparent = false, mobileMenuOpen, setMobileMenuOpen }: Head
         : 'bg-transparent'
     }`}>
       <div className="container mx-auto px-4">
-        {/* Top bar with phone (desktop only; on mobile the phone is an icon beside the menu button) */}
-        <div className={`hidden lg:flex items-center justify-between py-3 border-b transition-colors ${
-          isScrolled ? 'border-border' : 'border-transparent'
-        }`}>
-          <div className={`text-sm font-semibold whitespace-nowrap transition-colors ${
-            isScrolled ? 'text-muted-foreground' : 'text-primary-foreground'
-          }`}>
-            Victory Springs Realty Group
-          </div>
-          <a 
-            href={PHONE_TEL} 
-            className={`flex items-center gap-2 font-semibold whitespace-nowrap transition-colors ${
-              isScrolled 
-                ? 'text-primary hover:text-secondary' 
-                : 'text-primary-foreground hover:text-secondary'
-            }`}
-          >
-            <Phone className="h-4 w-4" aria-hidden="true" />
-            <span>{PHONE_NUMBER}</span>
-          </a>
-        </div>
-
         {/* Main navigation */}
-        <div className="flex items-center justify-between py-2 lg:py-4">
-          {/* Logo - fixed width for centering */}
-          <div className="flex items-center gap-2 lg:w-48">
-            <Logo variant={isScrolled ? 'dark' : 'light'} className="h-9 lg:h-12" />
+        <div className={`flex items-center justify-between py-2 transition-[padding] duration-300 motion-reduce:transition-none ${
+          pastTop ? 'lg:py-2' : 'lg:py-4'
+        }`}>
+          <div className="flex items-center">
+            <Logo variant={isScrolled ? 'dark' : 'light'} className={`h-9 transition-[height] duration-300 motion-reduce:transition-none ${pastTop ? 'lg:h-10' : 'lg:h-12'}`} />
           </div>
 
-          {/* Desktop Navigation - Centered */}
+          {/* Desktop Navigation */}
           <nav aria-label="Main" className="hidden lg:flex items-center justify-center gap-8">
             <Link
               to="/"
@@ -217,8 +189,18 @@ const Header = ({ transparent = false, mobileMenuOpen, setMobileMenuOpen }: Head
             </Link>
           </nav>
 
-          {/* Button container - fixed width matching logo for centering */}
-          <div className="flex items-center justify-end gap-1 lg:gap-4 lg:w-48">
+          <div className="flex items-center justify-end gap-1 lg:gap-5">
+            <a
+              href={PHONE_TEL}
+              className={`hidden lg:inline-flex min-h-[40px] items-center gap-2 font-semibold whitespace-nowrap transition-colors ${
+                isScrolled
+                  ? 'text-primary hover:text-secondary'
+                  : 'text-primary-foreground hover:text-secondary'
+              }`}
+            >
+              <Phone className="h-4 w-4" aria-hidden="true" />
+              <span>{PHONE_NUMBER}</span>
+            </a>
             <Button
               className="hidden lg:inline-flex bg-secondary text-secondary-foreground hover:bg-secondary/90 font-semibold"
               onClick={goToContact}

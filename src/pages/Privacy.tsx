@@ -41,10 +41,10 @@ const sections: LegalSection[] = [
     heading: "Google Maps",
     body: (
       <p>
-        This site uses Google Maps for address suggestions. What you type in an address
+        This site uses Google Maps for maps and address suggestions. What you type in an address
         field, and technical data such as your IP address, may go to Google under the{" "}
         <a href="https://policies.google.com/privacy">Google Privacy Policy</a>. Google may use its
-        own cookies or similar tools when suggestions load.
+        own cookies or similar tools when its maps load.
       </p>
     ),
   },

@@ -9,7 +9,7 @@ const About = () => {
   usePageMeta({
     title: "Our Family and How We Work | Victory Springs Realty Group",
     description:
-      "Victory Springs Realty Group is a new, family-run home buying company serving Texas homeowners.",
+      "Victory Springs Realty Group is a new, family-run home buying company serving Dallas-Fort Worth homeowners.",
   });
   return (
     <Layout>

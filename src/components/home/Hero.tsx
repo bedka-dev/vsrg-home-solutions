@@ -73,11 +73,11 @@ const Hero = () => {
     { title: "No Agent Commission", description: "We don't charge you one" },
     { title: "Houses in Any Condition", description: "We buy as-is" },
     { title: "Close in as Few as Two Weeks", description: "Depends on title work" },
-    { title: "Family Run", description: "Serving Texas" },
+    { title: "Family Run", description: "Serving Dallas-Fort Worth" },
   ];
 
   return (
-    <section id="home" className="relative bg-hero-gradient text-primary-foreground overflow-hidden min-h-screen flex items-center pt-24 pb-16 lg:pt-44">
+    <section id="home" className="relative bg-hero-gradient text-primary-foreground overflow-hidden min-h-screen flex items-center pt-24 pb-16 lg:pt-32">
       {/* Background image (decorative) */}
       <img
         src={heroImage}
@@ -107,7 +107,7 @@ const Hero = () => {
             className="text-4xl md:text-6xl text-primary-foreground font-bold mb-6 leading-tight"
             variants={itemVariants}
           >
-            Sell Your Texas Home As-Is
+            Sell Your DFW Home As-Is
           </motion.h1>
 
           {/* Subheading */}
@@ -116,7 +116,7 @@ const Hero = () => {
             variants={itemVariants}
           >
             Victory Springs Realty Group is a family-run company that buys houses as-is across
-            Texas. Tell us about yours and we'll call you within 48 hours.
+            Dallas-Fort Worth. Tell us about yours and we'll call you within 48 hours.
           </motion.p>
           
           {/* Buttons */}

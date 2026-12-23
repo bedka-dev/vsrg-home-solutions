@@ -14,7 +14,7 @@ All colors MUST be HSL.
 
   @media (min-width: 1024px) {
     html {
-      scroll-padding-top: 9rem;
+      scroll-padding-top: 5rem;
     }
   }
 

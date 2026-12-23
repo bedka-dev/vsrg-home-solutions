@@ -9,7 +9,7 @@ const Challenges = () => {
   usePageMeta({
     title: "Selling a House in a Tough Situation | Victory Springs",
     description:
-      "Facing foreclosure, divorce, an inherited house, a move, major repairs or problem tenants? See how we help Texas homeowners sell as-is.",
+      "Facing foreclosure, divorce, an inherited house, a move, major repairs or problem tenants? See how we help DFW homeowners sell as-is.",
   });
   const [selectedIndex, setSelectedIndex] = useState<number>(0);
 

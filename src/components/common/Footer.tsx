@@ -12,7 +12,7 @@ const Footer = () => {
             <h2 className="sr-only">Victory Springs Realty Group</h2>
             <Logo variant="light" className="h-14 mb-4" />
             <p className="text-primary-foreground/80">
-              A family-run company buying houses as-is across Texas.
+              A family-run company buying houses as-is across Dallas-Fort Worth.
             </p>
           </div>
 
@@ -35,7 +35,7 @@ const Footer = () => {
               </a>
               <div className="flex items-start gap-2 text-primary-foreground/80">
                 <MapPin className="h-4 w-4 mt-1 flex-shrink-0" aria-hidden="true" />
-                <span>Serving Texas</span>
+                <span>Serving Dallas-Fort Worth, Texas</span>
               </div>
             </div>
           </div>

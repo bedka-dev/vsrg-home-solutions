@@ -15,7 +15,7 @@ interface LegalPageProps {
 /** Shared layout for the plain-text pages: privacy notice and terms of use. */
 const LegalPage = ({ title, updated, sections }: LegalPageProps) => (
   <Layout>
-    <article className="container mx-auto max-w-3xl px-4 pt-28 pb-16 lg:pt-44">
+    <article className="container mx-auto max-w-3xl px-4 pt-28 pb-16 lg:pt-32">
       <h1 className="mb-2 text-4xl font-bold text-primary">{title}</h1>
       <p className="mb-10 text-muted-foreground">Last updated {updated}</p>
       {sections.map(({ heading, body }) => (

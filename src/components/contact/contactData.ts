@@ -1,5 +1,18 @@
 export { PHONE_NUMBER, PHONE_TEL, EMAIL } from "@/lib/business";
 
+export const serviceAreas = [
+  "Dallas",
+  "Plano",
+  "Frisco",
+  "McKinney",
+  "Arlington",
+  "Fort Worth",
+  "Irving",
+  "Garland",
+  "Richardson",
+  "Carrollton",
+];
+
 export interface ParsedAddress {
   streetAddress: string;
   city: string;
