@@ -12,7 +12,7 @@ const steps: Step[] = [
     icon: MessageSquare,
     title: "We'll Call You",
     description:
-      "Within 24 hours, a member of our team will reach out to learn more about your property and situation.",
+      "Within 48 hours, a member of our team will reach out to learn more about your property and situation.",
   },
   {
     icon: Calendar,
@@ -24,7 +24,7 @@ const steps: Step[] = [
     icon: Handshake,
     title: "Receive Your Offer",
     description:
-      "Get a fair, no-obligation cash offer. If you accept, choose your closing date.",
+      "If we can make an offer, there's no obligation. If you accept, we'll agree on a closing date.",
   },
 ];
 

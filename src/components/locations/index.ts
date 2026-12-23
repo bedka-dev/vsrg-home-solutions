@@ -16,8 +16,8 @@ export {
   dallasSuburbs,
   fortWorthSuburbs,
   cityLandings,
-  cityImages,
 } from "./citiesData";
 export type { CityLanding } from "./citiesData";
 export { default as DFWMap } from "./DFWMap";
 export { default as CitySection } from "./CitySection";
+export { default as CityChip } from "./CityChip";

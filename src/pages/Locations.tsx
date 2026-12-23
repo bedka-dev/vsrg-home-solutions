@@ -1,5 +1,7 @@
 import { useState, useEffect } from "react";
 import Layout from "@/components/common/Layout";
+import { usePageMeta } from "@/hooks/use-page-meta";
+import { PHONE_NUMBER, PHONE_TEL } from "@/lib/business";
 import CTAButtons from "@/components/common/CTAButtons";
 import {
   colors,
@@ -12,9 +14,15 @@ import {
   cityLandings,
   DFWMap,
   CitySection,
+  CityChip,
 } from "@/components/locations";
 
 export default function Locations() {
+  usePageMeta({
+    title: "We Buy Houses in Dallas and Fort Worth | Victory Springs",
+    description:
+      "We buy houses in Dallas, Plano, Frisco, Arlington, Garland, Richardson, Irving, Fort Worth and across the DFW metroplex.",
+  });
   const [mounted, setMounted] = useState(false);
   useEffect(() => {
     setMounted(true);
@@ -23,18 +31,18 @@ export default function Locations() {
   return (
     <Layout>
       <div
-        className="min-h-screen font-sans py-20"
+        className="min-h-screen font-sans pt-12 md:pt-20"
         style={{ backgroundColor: colors.background }}
       >
         {/* Hero */}
-        <section className="py-20 pt-16" style={{ backgroundColor: colors.background }}>
+        <section className="py-12 pt-16 md:py-20 md:pt-16" style={{ backgroundColor: colors.background }}>
           <div className="max-w-5xl mx-auto px-4">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <div
                 className="transition-all duration-700"
                 style={{
                   opacity: mounted ? 1 : 0,
-                  transform: mounted ? "translateX(0)" : "translateX(-30px)",
+                  transform: mounted ? "translateY(0)" : "translateY(20px)",
                 }}
               >
                 <div
@@ -69,9 +77,9 @@ export default function Locations() {
 
                 <div className="grid grid-cols-3 gap-6">
                   {[
-                    { value: "24+", label: "Cities" },
-                    { value: "24hr", label: "Offers" },
-                    { value: "$0", label: "Fees" },
+                    { value: "As-Is", label: "No Repairs" },
+                    { value: "48hr", label: "Call Back" },
+                    { value: "$0", label: "Agent Commission" },
                   ].map((stat) => (
                     <div key={stat.label} className="text-center">
                       <div
@@ -95,7 +103,7 @@ export default function Locations() {
                 className="transition-all duration-700"
                 style={{
                   opacity: mounted ? 1 : 0,
-                  transform: mounted ? "translateX(0)" : "translateX(30px)",
+                  transform: mounted ? "translateY(0)" : "translateY(20px)",
                   transitionDelay: "0.2s",
                 }}
               >
@@ -111,7 +119,7 @@ export default function Locations() {
             <div className="text-center mb-10">
               <h2 className="mb-3">Cities We Serve</h2>
               <p style={{ color: colors.mutedForeground }}>
-                Click any city to learn more about selling your home there.
+                Choose an underlined city to read about selling your home there.
               </p>
             </div>
 
@@ -141,13 +149,7 @@ export default function Locations() {
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {dallasSuburbs.map((suburb) => (
-                    <span
-                      key={suburb}
-                      className="px-3 py-1.5 rounded-full text-sm cursor-pointer transition-all hover:scale-105"
-                      style={{ backgroundColor: colors.card, color: colors.foreground }}
-                    >
-                      {suburb}
-                    </span>
+                    <CityChip key={suburb} city={suburb} backgroundColor={colors.card} />
                   ))}
                 </div>
               </div>
@@ -177,13 +179,7 @@ export default function Locations() {
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {fortWorthSuburbs.map((suburb) => (
-                    <span
-                      key={suburb}
-                      className="px-3 py-1.5 rounded-full text-sm cursor-pointer transition-all hover:scale-105"
-                      style={{ backgroundColor: colors.accent, color: colors.foreground }}
-                    >
-                      {suburb}
-                    </span>
+                    <CityChip key={suburb} city={suburb} backgroundColor={colors.accent} />
                   ))}
                 </div>
               </div>
@@ -194,15 +190,15 @@ export default function Locations() {
               style={{ backgroundColor: colors.background }}
             >
               <p style={{ color: colors.foreground }} className="mb-2">
-                <span className="font-semibold">Don't see your city?</span> We serve
-                the entire DFW metroplex.
+                <span className="font-semibold">Don't see your city?</span> Call us
+                and ask. We also look at houses in other parts of Texas.
               </p>
               <a
-                href="tel:9722110909"
+                href={PHONE_TEL}
                 className="inline-flex items-center gap-2 font-semibold min-h-[56px] px-6 rounded-xl transition-all hover:scale-105"
                 style={{ color: colors.trustBlue }}
               >
-                <Phone className="w-4 h-4" /> (972) 211-0909{" "}
+                <Phone className="w-4 h-4" /> {PHONE_NUMBER}{" "}
                 <ArrowRight className="w-4 h-4" />
               </a>
             </div>
@@ -233,12 +229,12 @@ export default function Locations() {
               Your Home. Your Story. Your Terms.
             </h2>
             <p className="text-xl text-white/80 mb-10">
-              Whatever brought you here, we're ready to listen. Get a fair cash offer
+              Whatever brought you here, we're ready to listen. Ask for a cash offer
               with no pressure, no judgment, and no obligation.
             </p>
             <CTAButtons variant="dark" />
             <p className="mt-6 text-white/60 text-sm">
-              No obligation • No pressure • 100% confidential
+              No obligation • No pressure
             </p>
           </div>
         </section>

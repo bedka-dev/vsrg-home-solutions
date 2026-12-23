@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { colors } from "./colors";
-import { CityLanding, cityImages } from "./citiesData";
+import { CityLanding, citySlug } from "./citiesData";
 import { MapPin, CheckCircle2, Clock, DollarSign, ArrowRight } from "./Icons";
 import { useGoToContact } from "@/hooks/use-go-to-contact";
 
@@ -56,14 +56,14 @@ const CitySection = ({ city, index }: CitySectionProps) => {
       </p>
       <div className="mb-6">
         <h3 className="font-semibold mb-3" style={{ color: colors.primary }}>
-          Common Reasons {city.city} Homeowners Sell to Us:
+          Common Reasons to Sell in {city.city}:
         </h3>
         <ul className="space-y-2">
           {city.reasons.map((reason, idx) => (
             <li key={idx} className="flex items-start gap-3">
               <CheckCircle2
                 className="w-5 h-5 mt-0.5 flex-shrink-0"
-                style={{ color: colors.secondary }}
+                style={{ color: colors.trustBlue }}
               />
               <span style={{ color: colors.foreground }}>{reason}</span>
             </li>
@@ -80,39 +80,30 @@ const CitySection = ({ city, index }: CitySectionProps) => {
     </div>
   );
 
-  // Image + CTA column
-  const ImageCTAColumn = (
+  // CTA column
+  const CTAColumn = (
     <div
-      className="rounded-2xl overflow-hidden text-white"
+      className="rounded-2xl overflow-hidden text-white self-start"
       style={{ backgroundColor: colors.primary }}
     >
-      {/* City image */}
-      <div className="h-40 overflow-hidden">
-        <img
-          src={cityImages[city.city]}
-          alt={`${city.city}, Texas`}
-          className="w-full h-full object-cover"
-        />
-      </div>
-      {/* CTA content */}
       <div className="p-6">
         <h3 className="text-xl font-bold mb-2">Ready to Sell in {city.city}?</h3>
         <p className="text-white/80 mb-5">
-          Get a fair cash offer in 24 hours. No repairs, no fees, no hassle.
+          Tell us about your house and we'll call within 48 hours. No repairs needed.
         </p>
         <button
           onClick={goToContact}
           className="w-full font-semibold min-h-[56px] py-3 px-6 rounded-xl flex items-center justify-center gap-2 transition-all hover:scale-105"
           style={{ backgroundColor: colors.secondary, color: colors.primary }}
         >
-          Get My Cash Offer <ArrowRight className="w-5 h-5" />
+          Request a Cash Offer <ArrowRight className="w-5 h-5" />
         </button>
         <div className="flex items-center justify-center gap-4 mt-4 text-sm text-white/70">
           <span className="flex items-center gap-1">
-            <Clock className="w-4 h-4" /> 24hr Response
+            <Clock className="w-4 h-4" /> Call Back in 48 Hours
           </span>
           <span className="flex items-center gap-1">
-            <DollarSign className="w-4 h-4" /> No Fees
+            <DollarSign className="w-4 h-4" /> No Agent Commission
           </span>
         </div>
       </div>
@@ -122,7 +113,8 @@ const CitySection = ({ city, index }: CitySectionProps) => {
   return (
     <section
       ref={ref}
-      className="py-16"
+      id={citySlug(city.city)}
+      className="py-12 md:py-16"
       style={{ backgroundColor: isEven ? colors.background : colors.muted }}
     >
       <div className="max-w-5xl mx-auto px-4">
@@ -137,11 +129,11 @@ const CitySection = ({ city, index }: CitySectionProps) => {
             {isEven ? (
               <>
                 {TextColumn}
-                {ImageCTAColumn}
+                {CTAColumn}
               </>
             ) : (
               <>
-                {ImageCTAColumn}
+                <div className="order-last lg:order-none">{CTAColumn}</div>
                 {TextColumn}
               </>
             )}

@@ -1,8 +1,8 @@
-import aboutHeroImg from "@/assets/about-us/conversation.jpg";
+import aboutHeroImg from "@/assets/about-us/conversation.webp";
 
 const AboutHero = () => {
   return (
-    <section className="py-10 pt-32 bg-muted">
+    <section className="py-10 pt-16 md:pt-32 bg-muted">
       <div className="container mx-auto px-4">
         <div className="py-10 grid grid-cols-1 md:grid-cols-2 gap-12 items-center max-w-5xl mx-auto">
           {/* Left: Text */}
@@ -17,13 +17,18 @@ const AboutHero = () => {
           </div>
 
           {/* Right: Image */}
-          <div className="rounded-xl overflow-hidden shadow-lg">
+          <figure>
             <img
               src={aboutHeroImg}
-              alt="Victory Springs team meeting with homeowners on their porch"
-              className="w-full h-full object-cover"
+              alt="Four people talking on the front porch of a house with a For Sale sign"
+              width={1000}
+              height={508}
+              className="w-full h-auto rounded-xl shadow-lg"
             />
-          </div>
+            <figcaption className="mt-3 text-sm text-muted-foreground">
+              Illustrative image. The people shown are not our team or customers.
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>
