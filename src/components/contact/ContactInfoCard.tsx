@@ -18,7 +18,7 @@ const ContactInfoCard = () => {
         </a>
         <div className="flex items-start gap-3 text-foreground">
           <MapPin className="w-5 h-5 text-trust-blue flex-shrink-0 mt-0.5" />
-          <span>Serving the DFW Metroplex</span>
+          <span>Serving Texas</span>
         </div>
         <div className="flex items-center gap-3 text-foreground">
           <Clock className="w-5 h-5 text-trust-blue" />

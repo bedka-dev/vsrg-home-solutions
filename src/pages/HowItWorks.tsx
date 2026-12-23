@@ -9,7 +9,7 @@ const HowItWorks = () => {
   usePageMeta({
     title: "How Selling Your House to Us Works | Victory Springs",
     description:
-      "From a short form to closing in four steps. No listing, no repairs and no obligation. See how we buy houses in Dallas-Fort Worth.",
+      "From a short form to closing in four steps. No listing, no repairs and no obligation. See how we buy houses in Texas.",
   });
   const sectionRef = useRef(null);
 

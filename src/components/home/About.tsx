@@ -11,8 +11,8 @@ const About = () => {
           </p>
           <div className="bg-card rounded-xl p-8 shadow-medium text-left">
             <p className="text-lg text-card-foreground leading-relaxed">
-              At Victory Springs Realty Group, we're proud to be a locally based company in the DFW metroplex, 
-              helping homeowners across Dallas-Fort Worth. Our team is committed to 
+              At Victory Springs Realty Group, we're proud to be a family-run company
+              helping homeowners across Texas. Our team is committed to 
               transparency, empathy, and making the process as simple as possible for you.
             </p>
           </div>

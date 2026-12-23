@@ -1,244 +1,82 @@
-import { useState, useEffect } from "react";
+import { CheckCircle2, MapPin } from "lucide-react";
 import Layout from "@/components/common/Layout";
-import { usePageMeta } from "@/hooks/use-page-meta";
-import { PHONE_NUMBER, PHONE_TEL } from "@/lib/business";
 import CTAButtons from "@/components/common/CTAButtons";
-import {
-  colors,
-  MapPin,
-  Building,
-  Phone,
-  ArrowRight,
-  dallasSuburbs,
-  fortWorthSuburbs,
-  cityLandings,
-  DFWMap,
-  CitySection,
-  CityChip,
-} from "@/components/locations";
+import { usePageMeta } from "@/hooks/use-page-meta";
 
-export default function Locations() {
+const stats = [
+  { value: "As-Is", label: "No Repairs" },
+  { value: "48hr", label: "Call Back" },
+  { value: "$0", label: "Agent Commission" },
+];
+
+const reasons = [
+  "You inherited a house you can't manage",
+  "The house needs major repairs",
+  "You're relocating or downsizing",
+  "You're going through a divorce",
+  "You're behind on mortgage payments",
+  "You're tired of being a landlord",
+];
+
+const Locations = () => {
   usePageMeta({
-    title: "We Buy Houses in Dallas and Fort Worth | Victory Springs",
+    title: "We Buy Houses in Texas | Victory Springs",
     description:
-      "We buy houses in Dallas, Plano, Frisco, Arlington, Garland, Richardson, Irving, Fort Worth and across the DFW metroplex.",
+      "Victory Springs Realty Group buys houses as-is across Texas. Tell us where yours is, and we'll call you within 48 hours.",
   });
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   return (
     <Layout>
-      <div
-        className="min-h-screen font-sans pt-12 md:pt-20"
-        style={{ backgroundColor: colors.background }}
-      >
-        {/* Hero */}
-        <section className="py-12 pt-16 md:py-20 md:pt-16" style={{ backgroundColor: colors.background }}>
-          <div className="max-w-5xl mx-auto px-4">
-            <div className="grid lg:grid-cols-2 gap-12 items-center">
-              <div
-                className="transition-all duration-700"
-                style={{
-                  opacity: mounted ? 1 : 0,
-                  transform: mounted ? "translateY(0)" : "translateY(20px)",
-                }}
-              >
-                <div
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6"
-                  style={{ backgroundColor: colors.card }}
-                >
-                  <MapPin className="w-4 h-4" style={{ color: colors.trustBlue }} />
-                  <span
-                    className="text-sm font-semibold"
-                    style={{ color: colors.primary }}
-                  >
-                    Serving the DFW Metroplex
-                  </span>
+      <section className="bg-background pt-28 pb-16 lg:pt-44">
+        <div className="container mx-auto grid max-w-5xl items-center gap-12 px-4 lg:grid-cols-2">
+          <div>
+            <p className="mb-6 inline-flex items-center gap-2 rounded-full bg-card px-4 py-2 text-sm font-semibold text-primary">
+              <MapPin className="h-4 w-4 text-trust-blue" aria-hidden="true" />
+              Serving Texas
+            </p>
+            <h1 className="mb-6 text-4xl font-bold leading-tight text-primary md:text-5xl">
+              We Buy Houses Across <span className="text-trust-blue">Texas</span>
+            </h1>
+            <p className="mb-8 text-xl leading-relaxed text-muted-foreground">
+              City, suburb or small town, tell us where your house is and what's going on. We'll
+              talk it through and tell you if we can make an offer.
+            </p>
+            <dl className="grid grid-cols-3 gap-4 md:gap-6">
+              {stats.map(({ value, label }) => (
+                <div key={label} className="flex flex-col-reverse justify-end text-center">
+                  <dt className="text-sm text-muted-foreground">{label}</dt>
+                  <dd className="text-2xl font-bold text-primary">{value}</dd>
                 </div>
-
-                <h1
-                  className="text-4xl md:text-5xl font-bold mb-6 leading-tight"
-                  style={{ color: colors.primary }}
-                >
-                  We Buy Houses Across{" "}
-                  <span style={{ color: colors.trustBlue }}>Dallas-Fort Worth</span>
-                </h1>
-
-                <p
-                  className="text-xl leading-relaxed mb-8"
-                  style={{ color: colors.mutedForeground }}
-                >
-                  From growing suburbs to established neighborhoods, we help
-                  homeowners in every situation. No matter why you're selling—we're
-                  here to make it simple.
-                </p>
-
-                <div className="grid grid-cols-3 gap-6">
-                  {[
-                    { value: "As-Is", label: "No Repairs" },
-                    { value: "48hr", label: "Call Back" },
-                    { value: "$0", label: "Agent Commission" },
-                  ].map((stat) => (
-                    <div key={stat.label} className="text-center">
-                      <div
-                        className="text-2xl font-bold"
-                        style={{ color: colors.primary }}
-                      >
-                        {stat.value}
-                      </div>
-                      <div
-                        className="text-sm"
-                        style={{ color: colors.mutedForeground }}
-                      >
-                        {stat.label}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div
-                className="transition-all duration-700"
-                style={{
-                  opacity: mounted ? 1 : 0,
-                  transform: mounted ? "translateY(0)" : "translateY(20px)",
-                  transitionDelay: "0.2s",
-                }}
-              >
-                <DFWMap />
-              </div>
-            </div>
+              ))}
+            </dl>
           </div>
-        </section>
 
-        {/* City List */}
-        <section className="py-16" style={{ backgroundColor: colors.muted }}>
-          <div className="max-w-4xl mx-auto px-4">
-            <div className="text-center mb-10">
-              <h2 className="mb-3">Cities We Serve</h2>
-              <p style={{ color: colors.mutedForeground }}>
-                Choose an underlined city to read about selling your home there.
-              </p>
-            </div>
-
-            <div className="grid md:grid-cols-2 gap-8">
-              <div
-                className="rounded-2xl p-6"
-                style={{ backgroundColor: colors.background }}
-              >
-                <div
-                  className="flex items-center gap-3 mb-4 pb-3"
-                  style={{ borderBottom: `2px solid ${colors.trustBlue}20` }}
-                >
-                  <div
-                    className="w-8 h-8 rounded-lg flex items-center justify-center"
-                    style={{ backgroundColor: `${colors.trustBlue}20` }}
-                  >
-                    <Building className="w-4 h-4" style={{ color: colors.trustBlue }} />
-                  </div>
-                  <div>
-                    <h3 className="font-bold" style={{ color: colors.primary }}>
-                      Dallas Area
-                    </h3>
-                    <p className="text-xs" style={{ color: colors.mutedForeground }}>
-                      Collin, Dallas & Denton Counties
-                    </p>
-                  </div>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {dallasSuburbs.map((suburb) => (
-                    <CityChip key={suburb} city={suburb} backgroundColor={colors.card} />
-                  ))}
-                </div>
-              </div>
-
-              <div
-                className="rounded-2xl p-6"
-                style={{ backgroundColor: colors.background }}
-              >
-                <div
-                  className="flex items-center gap-3 mb-4 pb-3"
-                  style={{ borderBottom: `2px solid ${colors.secondary}40` }}
-                >
-                  <div
-                    className="w-8 h-8 rounded-lg flex items-center justify-center"
-                    style={{ backgroundColor: `${colors.secondary}20` }}
-                  >
-                    <Building className="w-4 h-4" style={{ color: colors.secondary }} />
-                  </div>
-                  <div>
-                    <h3 className="font-bold" style={{ color: colors.primary }}>
-                      Fort Worth Area
-                    </h3>
-                    <p className="text-xs" style={{ color: colors.mutedForeground }}>
-                      Tarrant & Mid-Cities
-                    </p>
-                  </div>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {fortWorthSuburbs.map((suburb) => (
-                    <CityChip key={suburb} city={suburb} backgroundColor={colors.accent} />
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            <div
-              className="mt-8 text-center p-5 rounded-xl"
-              style={{ backgroundColor: colors.background }}
-            >
-              <p style={{ color: colors.foreground }} className="mb-2">
-                <span className="font-semibold">Don't see your city?</span> Call us
-                and ask.
-              </p>
-              <a
-                href={PHONE_TEL}
-                className="inline-flex items-center gap-2 font-semibold min-h-[56px] px-6 rounded-xl transition-all hover:scale-105"
-                style={{ color: colors.trustBlue }}
-              >
-                <Phone className="w-4 h-4" /> {PHONE_NUMBER}{" "}
-                <ArrowRight className="w-4 h-4" />
-              </a>
-            </div>
+          <div className="rounded-2xl bg-card p-6 shadow-medium md:p-8">
+            <h2 className="mb-5 text-2xl font-bold text-primary">Common Reasons to Sell</h2>
+            <ul className="space-y-4">
+              {reasons.map((reason) => (
+                <li key={reason} className="flex items-start gap-3 text-foreground">
+                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-trust-blue" aria-hidden="true" />
+                  {reason}
+                </li>
+              ))}
+            </ul>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* Section Intro */}
-        <section
-          className="py-14 text-center"
-          style={{ backgroundColor: colors.primary }}
-        >
-          <h2 className="mb-3 text-primary-foreground">Every City. Every Situation.</h2>
-          <p className="text-lg text-white/70 max-w-2xl mx-auto px-4">
-            Whether you're in a fast-growing suburb or an established neighborhood,
-            we understand the unique challenges homeowners face in each area.
+      <section className="bg-primary py-20">
+        <div className="mx-auto max-w-3xl px-4 text-center">
+          <h2 className="mb-6 text-primary-foreground">Your Home. Your Story. Your Terms.</h2>
+          <p className="mb-10 text-xl text-primary-foreground/80">
+            Whatever brought you here, we're ready to listen. Ask for a cash offer with no pressure,
+            no judgment and no obligation.
           </p>
-        </section>
-
-        {/* City Sections */}
-        {cityLandings.map((city, index) => (
-          <CitySection key={city.city} city={city} index={index} />
-        ))}
-
-        {/* Final CTA */}
-        <section className="py-20" style={{ backgroundColor: colors.primary }}>
-          <div className="max-w-3xl mx-auto px-4 text-center text-white">
-            <h2 className="mb-6 text-primary-foreground">
-              Your Home. Your Story. Your Terms.
-            </h2>
-            <p className="text-xl text-white/80 mb-10">
-              Whatever brought you here, we're ready to listen. Ask for a cash offer
-              with no pressure, no judgment, and no obligation.
-            </p>
-            <CTAButtons variant="dark" />
-            <p className="mt-6 text-white/60 text-sm">
-              No obligation • No pressure
-            </p>
-          </div>
-        </section>
-      </div>
+          <CTAButtons variant="dark" />
+        </div>
+      </section>
     </Layout>
   );
-}
+};
+
+export default Locations;

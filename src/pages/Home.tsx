@@ -8,9 +8,9 @@ import AddressCTA from "@/components/common/AddressCTA";
 
 const Home = () => {
   usePageMeta({
-    title: "Sell Your House As-Is in Dallas-Fort Worth | Victory Springs",
+    title: "Sell Your House As-Is in Texas | Victory Springs",
     description:
-      "Sell your Dallas-Fort Worth house as-is to a family-run company. No agent commission, no repairs. We'll call you within 48 hours.",
+      "Sell your Texas house as-is to a family-run company. No agent commission, no repairs. We'll call you within 48 hours.",
   });
   return (
     <Layout transparentHeader>

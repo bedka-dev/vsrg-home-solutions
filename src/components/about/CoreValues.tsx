@@ -16,7 +16,7 @@ const CoreValues = () => {
     {
       icon: MapPin,
       title: "Community Commitment",
-      description: "We're invested in the DFW communities we serve, and we're proud to help our neighbors find solutions during tough times.",
+      description: "We're invested in the Texas communities we serve, and we're proud to help our neighbors find solutions during tough times.",
     },
   ];
 
