@@ -4,7 +4,7 @@ import AddressAutocomplete, { PlaceResult } from "./AddressAutocomplete";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { submitLead } from "@/lib/api";
+import { LeadValidationError, submitLead } from "@/lib/api";
 import { PHONE_NUMBER, PHONE_TEL } from "@/lib/business";
 import {
   Home,
@@ -25,6 +25,19 @@ interface ContactFormProps {
   initialZip?: string;
   source?: string;
 }
+
+// Form inputs whose id matches the backend field name, in the order they appear
+const FIELDS_IN_ORDER = [
+  "full_name",
+  "phone",
+  "email",
+  "property_address",
+  "property_address_2",
+  "city",
+  "state",
+  "zip",
+  "message",
+];
 
 const ContactForm = ({
   title = "Request a Cash Offer",
@@ -55,6 +68,8 @@ const ContactForm = ({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+  const [focusField, setFocusField] = useState<string | null>(null);
 
   // The form is long on phones: bring the confirmation into view and announce it
   useEffect(() => {
@@ -62,6 +77,30 @@ const ContactForm = ({
     successRef.current?.focus({ preventScroll: true });
     successRef.current?.scrollIntoView({ block: "center" });
   }, [isSubmitted]);
+
+  // Inputs are disabled while submitting, so focus the first rejected one once they're enabled
+  useEffect(() => {
+    if (isSubmitting || !focusField) return;
+    document.getElementById(focusField)?.focus();
+    setFocusField(null);
+  }, [isSubmitting, focusField]);
+
+  const clearFieldError = (name: string) => {
+    if (!fieldErrors[name]) return;
+    setFieldErrors(({ [name]: _removed, ...rest }) => rest);
+  };
+
+  const errorProps = (name: string) =>
+    fieldErrors[name]
+      ? { "aria-invalid": true, "aria-describedby": `${name}-error` }
+      : {};
+
+  const renderFieldError = (name: string) =>
+    fieldErrors[name] && (
+      <p id={`${name}-error`} className="mt-1 text-sm text-destructive">
+        {fieldErrors[name]}
+      </p>
+    );
 
   const formatPhoneNumber = (value: string): string => {
     // Remove all non-digit characters
@@ -125,6 +164,7 @@ const ContactForm = ({
       property_address: value,
       ...(clearCity && { city: "", state: "", zip: "" }),
     }));
+    clearFieldError("property_address");
     if (error) setError(null);
   };
 
@@ -149,6 +189,7 @@ const ContactForm = ({
     });
 
     // Clear error when user starts typing
+    clearFieldError(name);
     if (error) setError(null);
   };
 
@@ -161,6 +202,7 @@ const ContactForm = ({
 
     setIsSubmitting(true);
     setError(null);
+    setFieldErrors({});
 
     try {
       await submitLead({
@@ -179,8 +221,32 @@ const ContactForm = ({
 
       setIsSubmitted(true);
     } catch (err) {
-      setError(`We couldn't send your request. Please try again, or call us at ${PHONE_NUMBER}.`);
       console.error("Form submission error:", err);
+      const genericError = `We couldn't send your request. Please try again, or call us at ${PHONE_NUMBER}.`;
+
+      if (!(err instanceof LeadValidationError)) {
+        setError(genericError);
+        return;
+      }
+
+      const shown: Record<string, string> = {};
+      const other: string[] = [];
+      for (const [field, messages] of Object.entries(err.fieldErrors)) {
+        if (!messages?.length) continue;
+        if (FIELDS_IN_ORDER.includes(field)) shown[field] = messages[0];
+        else other.push(messages[0]);
+      }
+
+      setFieldErrors(shown);
+      const firstInvalid = FIELDS_IN_ORDER.find((field) => shown[field]);
+      setFocusField(firstInvalid ?? null);
+      setError(
+        firstInvalid
+          ? ["Please fix the fields marked in red above, then send the form again.", ...other].join(" ")
+          : other.length
+            ? `${other.join(" ")} Please try again, or call us at ${PHONE_NUMBER}.`
+            : genericError
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -225,9 +291,12 @@ const ContactForm = ({
           onChange={handleChange}
           placeholder="John Doe"
           className="min-h-[56px]"
+          maxLength={255}
           required
           disabled={isSubmitting}
+          {...errorProps("full_name")}
         />
+        {renderFieldError("full_name")}
       </div>
 
       {/* Phone */}
@@ -254,7 +323,9 @@ const ContactForm = ({
           className="min-h-[56px]"
           required
           disabled={isSubmitting}
+          {...errorProps("phone")}
         />
+        {renderFieldError("phone")}
       </div>
 
       {/* Email */}
@@ -275,8 +346,11 @@ const ContactForm = ({
           onChange={handleChange}
           placeholder="john@example.com"
           className="min-h-[56px]"
+          maxLength={255}
           disabled={isSubmitting}
+          {...errorProps("email")}
         />
+        {renderFieldError("email")}
       </div>
 
       {/* Property Address with Autocomplete */}
@@ -298,10 +372,13 @@ const ContactForm = ({
             placeholder="Start typing your address..."
             autoComplete="street-address"
             className="flex w-full rounded-md border border-input bg-background px-3 py-2 text-base ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm pl-10 min-h-[56px]"
+            maxLength={255}
             required
             disabled={isSubmitting}
+            {...errorProps("property_address")}
           />
         </div>
+        {renderFieldError("property_address")}
         <p className="mt-1 text-xs text-muted-foreground">
           Start typing to see address suggestions
         </p>
@@ -324,8 +401,11 @@ const ContactForm = ({
           onChange={handleChange}
           placeholder="Apt, Suite, Unit, etc."
           className="min-h-[56px]"
+          maxLength={255}
           disabled={isSubmitting}
+          {...errorProps("property_address_2")}
         />
+        {renderFieldError("property_address_2")}
       </div>
 
       {/* City, State, Zip */}
@@ -345,8 +425,11 @@ const ContactForm = ({
             onChange={handleChange}
             placeholder="Dallas"
             className="min-h-[56px]"
+            maxLength={100}
             disabled={isSubmitting}
+            {...errorProps("city")}
           />
+          {renderFieldError("city")}
         </div>
         <div>
           <label
@@ -363,8 +446,11 @@ const ContactForm = ({
             onChange={handleChange}
             placeholder="TX"
             className="min-h-[56px]"
+            maxLength={50}
             disabled={isSubmitting}
+            {...errorProps("state")}
           />
+          {renderFieldError("state")}
         </div>
         <div>
           <label
@@ -381,8 +467,11 @@ const ContactForm = ({
             onChange={handleChange}
             placeholder="75001"
             className="min-h-[56px]"
+            maxLength={20}
             disabled={isSubmitting}
+            {...errorProps("zip")}
           />
+          {renderFieldError("zip")}
         </div>
       </div>
 
@@ -403,8 +492,11 @@ const ContactForm = ({
           onChange={handleChange}
           placeholder="Any details you'd like to share..."
           className="resize-none text-base"
+          maxLength={5000}
           disabled={isSubmitting}
+          {...errorProps("message")}
         />
+        {renderFieldError("message")}
       </div>
 
       {/* SMS Opt-in */}

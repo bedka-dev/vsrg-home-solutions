@@ -88,7 +88,7 @@ src/
 
 **Styling:** Tailwind utilities + HSL CSS variables for theming. Use `cn()` for conditional classes.
 
-**API Integration:** Backend at `VITE_BACKEND_API_URL` (default: `http://localhost:8000`), lead endpoint: `/leads` (not `/api/leads`)
+**API Integration:** Backend at `VITE_BACKEND_API_URL` (default: `http://localhost:8000`), lead endpoint: `/leads` (not `/api/leads`). `submitLead()` sends `Accept: application/json` and throws `LeadValidationError` on a 422 with the backend's per-field messages; `ContactForm` shows each under the input whose `id` matches the backend field name (`full_name`, `phone`, `property_address`, ...), so keep those ids in sync. Input `maxLength`s mirror the backend's limits in `bedka-dev/vsrg-backend` (`app/Http/Requests/StoreLeadRequest.php`).
 
 **Adding New Routes:** Add route to `src/App.tsx` and create corresponding page component in `src/pages/`
 
