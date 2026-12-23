@@ -6,7 +6,7 @@ const AboutCTA = () => {
       <div className="container mx-auto px-4">
         <div className="max-w-3xl mx-auto text-center">
           <h2 className="mb-4">
-            When you know, you know. Ready?
+            Talk With Our Family About Your House
           </h2>
           <p className="text-lg text-foreground mb-12">
             Just reach out for an honest conversation with a family who understands. No obligations, just options.

@@ -20,7 +20,7 @@ const PhoneCard = () => {
         </div>
       </div>
       <p className="text-primary-foreground/80 text-sm">
-        Speak directly with a family member, not a call center.
+        Talk with us about your house. No obligation.
       </p>
     </Card>
   );

@@ -1,14 +1,11 @@
 import { Button } from "@/components/ui/button";
 import { CheckCircle2 } from "lucide-react";
-import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
-import heroImage from "@/assets/hero-dfw.jpeg";
+import { motion } from "framer-motion";
+import { useGoToContact } from "@/hooks/use-go-to-contact";
+import heroImage from "@/assets/hero-dfw.webp";
 
 const Hero = () => {
-  // Get scroll position for parallax
-  const { scrollY } = useScroll();
-  const shouldReduceMotion = useReducedMotion();
-  const videoOpacity = useTransform(scrollY, [0, 200], shouldReduceMotion ? [1, 1] : [1, 0.5]);
-  const videoScale = useTransform(scrollY, [0, 300], shouldReduceMotion ? [1, 1] : [1, 1.1]);
+  const goToContact = useGoToContact();
 
   // Animation variants
   const containerVariants = {
@@ -73,39 +70,22 @@ const Hero = () => {
   };
 
   const benefits = [
-    { title: "No Fees or Commissions", description: "Keep 100% of your sale" },
+    { title: "No Agent Commission", description: "We don't charge you one" },
     { title: "Houses in Any Condition", description: "We buy as-is" },
-    { title: "Close in as Few as 7 Days", description: "Fast and flexible" },
-    { title: "Family Owned & Operated", description: "Local DFW experts" },
+    { title: "Close in as Few as Two Weeks", description: "Depends on title work" },
+    { title: "Family Run", description: "Serving Dallas-Fort Worth" },
   ];
 
   return (
-    <section id="home" className="relative bg-hero-gradient text-primary-foreground overflow-hidden min-h-screen flex items-center pt-40 pb-16 md:pt-36">
-      {/* Fallback Background Image */}
-      <div 
-        className="absolute inset-0 bg-cover bg-center"
-        style={{
-          backgroundImage: `url(${heroImage})`,
-        }}
+    <section id="home" className="relative bg-hero-gradient text-primary-foreground overflow-hidden min-h-screen flex items-center pt-24 pb-16 lg:pt-44">
+      {/* Background image (decorative) */}
+      <img
+        src={heroImage}
+        alt=""
+        width={1920}
+        height={1067}
+        className="absolute inset-0 w-full h-full object-cover"
       />
-      
-      {/* Animated Video Background with Parallax (skipped for reduced motion; fallback image shows instead) */}
-      {!shouldReduceMotion && (
-        <motion.video
-          autoPlay
-          muted
-          loop
-          playsInline
-          aria-hidden="true"
-          style={{
-            opacity: videoOpacity,
-            scale: videoScale,
-          }}
-          className="absolute inset-0 w-full h-full object-cover"
-        >
-          <source src="/videos/hero-dfw.mp4" type="video/mp4" />
-        </motion.video>
-      )}
 
       {/* Dark Overlay for Text Readability */}
       <motion.div 
@@ -127,21 +107,21 @@ const Hero = () => {
             className="text-4xl md:text-6xl text-primary-foreground font-bold mb-6 leading-tight"
             variants={itemVariants}
           >
-            Sell Your DFW Home Fast & Fair
+            Sell Your DFW Home As-Is
           </motion.h1>
 
           {/* Subheading */}
           <motion.p 
-            className="text-xl md:text-2xl mb-12 text-primary-foreground/90 max-w-3xl mx-auto"
+            className="text-xl md:text-2xl mb-8 md:mb-12 text-primary-foreground/90 max-w-3xl mx-auto"
             variants={itemVariants}
           >
-            We specialize in helping homeowners sell their properties - as is, quickly - no matter the situation. 
-            Get a cash offer today with no hidden fees or obligations.
+            Victory Springs Realty Group is a family-run company that buys houses as-is across
+            Dallas-Fort Worth. Tell us about yours and we'll call you within 48 hours.
           </motion.p>
           
           {/* Buttons */}
           <motion.div 
-            className="flex flex-col sm:flex-row gap-4 justify-center mb-16"
+            className="flex flex-col sm:flex-row gap-4 justify-center mb-10 md:mb-16"
             variants={itemVariants}
           >
             <motion.div
@@ -151,9 +131,9 @@ const Hero = () => {
               <Button 
                 size="lg"
                 className="bg-secondary text-secondary-foreground hover:bg-secondary/90 font-semibold text-lg px-8 py-6 w-full sm:w-auto"
-                onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
+                onClick={goToContact}
               >
-                Get My Cash Offer
+                Request a Cash Offer
               </Button>
             </motion.div>
             
@@ -165,16 +145,16 @@ const Hero = () => {
                 size="lg"
                 variant="outline"
                 className="bg-background/10 text-primary-foreground border-primary-foreground/30 hover:bg-background/20 font-semibold text-lg px-8 py-6 w-full sm:w-auto"
-                onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })}
+                onClick={() => document.getElementById('how-it-works')?.scrollIntoView({ behavior: 'smooth' })}
               >
-                Learn More
+                See How It Works
               </Button>
             </motion.div>
           </motion.div>
 
           {/* Key Benefits Grid */}
           <motion.ul 
-            className="grid grid-cols-1 md:grid-cols-4 gap-6 max-w-5xl mx-auto list-none"
+            className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6 max-w-5xl mx-auto list-none"
             variants={containerVariants}
             initial="hidden"
             animate="visible"
@@ -182,18 +162,18 @@ const Hero = () => {
             {benefits.map((benefit, index) => (
               <motion.li 
                 key={index}
-                className="bg-background/10 backdrop-blur rounded-lg p-6 border border-primary-foreground/20 hover:bg-background/20 transition-colors"
+                className="bg-background/10 backdrop-blur rounded-lg p-4 md:p-6 border border-primary-foreground/20 hover:bg-background/20 transition-colors"
                 variants={cardVariants}
                 custom={index}
                 whileHover="hover"
               >
                 <motion.div
-                  whileHover={{ scale: 1.1, rotate: 360 }}
+                  whileHover={{ scale: 1.1 }}
                   transition={{ duration: 0.6 }}
                 >
-                  <CheckCircle2 className="h-10 w-10 mb-3 text-secondary mx-auto" aria-hidden="true" />
+                  <CheckCircle2 className="h-8 w-8 md:h-10 md:w-10 mb-3 text-secondary mx-auto" aria-hidden="true" />
                 </motion.div>
-                <p className="font-semibold text-lg mb-2">{benefit.title}</p>
+                <p className="font-semibold md:text-lg mb-2">{benefit.title}</p>
                 <p className="text-sm text-primary-foreground/80">{benefit.description}</p>
               </motion.li>
             ))}

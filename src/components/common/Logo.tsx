@@ -13,7 +13,7 @@ const Logo = ({ variant = "light", className }: LogoProps) => {
     <Link to="/" aria-label="Victory Springs Realty Group home" className="inline-flex shrink-0">
       <img
         src={variant === "light" ? logoWhite : logoNavy}
-        alt="Victory Springs Realty Group"
+        alt=""
         width={800}
         height={273}
         className={cn("h-10 w-auto transition-opacity", className)}

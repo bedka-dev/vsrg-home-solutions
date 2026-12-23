@@ -1,13 +1,14 @@
-import { useState, useRef } from "react";
-import Autocomplete from "react-google-autocomplete";
+import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
+import AddressAutocomplete, { PlaceResult } from "./AddressAutocomplete";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { submitLead } from "@/lib/api";
+import { PHONE_NUMBER, PHONE_TEL } from "@/lib/business";
 import {
   Home,
   ArrowRight,
-  Shield,
   Clock,
   CheckCircle2,
   Phone,
@@ -25,24 +26,9 @@ interface ContactFormProps {
   source?: string;
 }
 
-interface AddressComponent {
-  long_name: string;
-  short_name: string;
-  types: string[];
-}
-
-interface PlaceResult {
-  formatted_address?: string;
-  address_components?: AddressComponent[];
-}
-
-const PHONE_NUMBER = "(972) 211-0909";
-const PHONE_TEL = "tel:9722110909";
-const GOOGLE_MAPS_API_KEY = import.meta.env.VITE_GOOGLE_MAPS_API_KEY;
-
 const ContactForm = ({
-  title = "Get My Cash Offer",
-  subtitle = "Fill out the form below and we'll contact you within 24 hours",
+  title = "Request a Cash Offer",
+  subtitle = "Fill out the form below and we'll contact you within 48 hours",
   showCard = true,
   initialAddress = "",
   initialCity = "",
@@ -61,15 +47,26 @@ const ContactForm = ({
     zip: initialZip,
     message: "",
     smsOptIn: false,
+    website: "", // Spam trap: hidden from people, so only bots fill it in
   });
+  // True while city/state/zip came from a suggestion rather than from typing
+  const cityIsAutofilled = useRef(Boolean(initialCity || initialState || initialZip));
+  const successRef = useRef<HTMLHeadingElement>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const autocompleteRef = useRef<HTMLInputElement>(null);
+
+  // The form is long on phones: bring the confirmation into view and announce it
+  useEffect(() => {
+    if (!isSubmitted) return;
+    successRef.current?.focus({ preventScroll: true });
+    successRef.current?.scrollIntoView({ block: "center" });
+  }, [isSubmitted]);
 
   const formatPhoneNumber = (value: string): string => {
     // Remove all non-digit characters
-    const digits = value.replace(/\D/g, "");
+    // and a leading country code, which people often type or autofill
+    const digits = value.replace(/\D/g, "").replace(/^1/, "");
 
     // Format based on length
     if (digits.length === 0) return "";
@@ -107,6 +104,7 @@ const ContactForm = ({
       }
     });
 
+    cityIsAutofilled.current = true;
     const streetAddress = streetNumber ? `${streetNumber} ${route}` : route;
 
     setFormData((prev) => ({
@@ -118,6 +116,18 @@ const ContactForm = ({
     }));
   };
 
+  // Editing the address makes a previously suggested city, state and zip wrong
+  const handleAddressChange = (value: string) => {
+    const clearCity = cityIsAutofilled.current;
+    cityIsAutofilled.current = false;
+    setFormData((prev) => ({
+      ...prev,
+      property_address: value,
+      ...(clearCity && { city: "", state: "", zip: "" }),
+    }));
+    if (error) setError(null);
+  };
+
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
@@ -125,6 +135,8 @@ const ContactForm = ({
     const checked = (e.target as HTMLInputElement).checked;
 
     let newValue = value;
+
+    if (["city", "state", "zip"].includes(name)) cityIsAutofilled.current = false;
 
     // Auto-format phone number
     if (name === "phone") {
@@ -142,6 +154,11 @@ const ContactForm = ({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (formData.website) {
+      setIsSubmitted(true);
+      return;
+    }
+
     setIsSubmitting(true);
     setError(null);
 
@@ -162,7 +179,7 @@ const ContactForm = ({
 
       setIsSubmitted(true);
     } catch (err) {
-      setError("Something went wrong. Please try again or call us directly.");
+      setError(`We couldn't send your request. Please try again, or call us at ${PHONE_NUMBER}.`);
       console.error("Form submission error:", err);
     } finally {
       setIsSubmitting(false);
@@ -174,10 +191,10 @@ const ContactForm = ({
       <div className="w-20 h-20 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-6">
         <CheckCircle2 className="w-10 h-10 text-green-600" />
       </div>
-      <h3 className="text-2xl font-bold text-primary mb-4">Request Received!</h3>
+      <h2 ref={successRef} tabIndex={-1} className="text-2xl font-bold text-primary mb-4 outline-none">Request Received!</h2>
       <p className="text-muted-foreground mb-6">
-        Thank you for reaching out. A member of our team will contact you within
-        24 hours with your cash offer.
+        Thank you for reaching out. We'll call you within 48 hours to talk about your house and
+        set up a visit.
       </p>
       <div className="flex items-center justify-center gap-2 text-trust-blue">
         <Phone className="w-5 h-5" />
@@ -190,7 +207,7 @@ const ContactForm = ({
   );
 
   const FormContent = (
-    <form onSubmit={handleSubmit} className="p-6 space-y-5">
+    <form onSubmit={handleSubmit} className="p-4 sm:p-6 space-y-5">
       {/* Full Name */}
       <div>
         <label
@@ -203,6 +220,7 @@ const ContactForm = ({
           id="full_name"
           name="full_name"
           type="text"
+          autoComplete="name"
           value={formData.full_name}
           onChange={handleChange}
           placeholder="John Doe"
@@ -227,6 +245,9 @@ const ContactForm = ({
           id="phone"
           name="phone"
           type="tel"
+          autoComplete="tel"
+          pattern="\(\d{3}\) \d{3}-\d{4}"
+          title="Enter a 10-digit phone number, like (972) 123-4567"
           value={formData.phone}
           onChange={handleChange}
           placeholder="(972) 123-4567"
@@ -249,6 +270,7 @@ const ContactForm = ({
           id="email"
           name="email"
           type="email"
+          autoComplete="email"
           value={formData.email}
           onChange={handleChange}
           placeholder="john@example.com"
@@ -267,17 +289,16 @@ const ContactForm = ({
         </label>
         <div className="relative">
           <Home className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground z-10" />
-          <Autocomplete
-            apiKey={GOOGLE_MAPS_API_KEY}
+          <AddressAutocomplete
+            id="property_address"
+            name="property_address"
+            value={formData.property_address}
+            onValueChange={handleAddressChange}
             onPlaceSelected={handleAddressSelect}
-            options={{
-              types: ["address"],
-              componentRestrictions: { country: "us" },
-            }}
-            defaultValue={formData.property_address}
-            ref={autocompleteRef}
             placeholder="Start typing your address..."
-            className="flex w-full rounded-md border border-input bg-background px-3 py-2 text-base ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm pl-10 min-h-[56px]"
+            autoComplete="street-address"
+            className="flex w-full rounded-md border border-input bg-background px-3 py-2 text-base ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm pl-10 min-h-[56px]"
+            required
             disabled={isSubmitting}
           />
         </div>
@@ -381,7 +402,7 @@ const ContactForm = ({
           value={formData.message}
           onChange={handleChange}
           placeholder="Any details you'd like to share..."
-          className="resize-none"
+          className="resize-none text-base"
           disabled={isSubmitting}
         />
       </div>
@@ -394,18 +415,36 @@ const ContactForm = ({
           name="smsOptIn"
           checked={formData.smsOptIn}
           onChange={handleChange}
-          className="mt-1 w-4 h-4 rounded border-border text-secondary focus:ring-secondary"
+          className="mt-0.5 w-6 h-6 shrink-0 rounded border-border text-secondary focus:ring-secondary"
           disabled={isSubmitting}
         />
         <label htmlFor="smsOptIn" className="text-sm text-muted-foreground">
-          I agree to receive SMS messages from Victory Springs Realty Group.
-          Message & data rates may apply. Reply STOP to opt out.
+          I agree to receive text messages, including marketing messages and messages sent using
+          automated technology, from Victory Springs Realty Group about selling my property at the
+          number I provided. Consent is not a condition of any sale or purchase. Message frequency
+          varies. Message and data rates may apply. Reply STOP to opt out. See our{" "}
+          <Link to="/privacy" className="underline">Privacy Notice</Link> and{" "}
+          <Link to="/terms" className="underline">Terms</Link>.
         </label>
+      </div>
+
+      {/* Spam trap */}
+      <div className="hidden" aria-hidden="true">
+        <label htmlFor="website">Leave this field empty</label>
+        <input
+          id="website"
+          name="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          value={formData.website}
+          onChange={handleChange}
+        />
       </div>
 
       {/* Error Message */}
       {error && (
-        <div className="p-3 rounded-lg bg-destructive/10 text-destructive text-sm">
+        <div role="alert" className="p-3 rounded-lg bg-destructive/10 text-destructive text-sm">
           {error}
         </div>
       )}
@@ -424,21 +463,22 @@ const ContactForm = ({
           </>
         ) : (
           <>
-            Get My Cash Offer
+            Request a Cash Offer
             <ArrowRight className="w-5 h-5" />
           </>
         )}
       </button>
 
+      <p className="text-center text-sm text-muted-foreground">
+        By sending this form, you ask us to contact you about your property. See our{" "}
+        <Link to="/privacy" className="underline">Privacy Notice</Link>.
+      </p>
+
       {/* Trust Indicators */}
       <div className="flex flex-wrap items-center justify-center gap-4 pt-2 text-sm text-muted-foreground">
         <div className="flex items-center gap-1">
-          <Shield className="w-4 h-4 text-trust-blue" />
-          <span>100% Secure</span>
-        </div>
-        <div className="flex items-center gap-1">
           <Clock className="w-4 h-4 text-trust-blue" />
-          <span>24hr Response</span>
+          <span>Call Back Within 48 Hours</span>
         </div>
         <div className="flex items-center gap-1">
           <CheckCircle2 className="w-4 h-4 text-trust-blue" />
@@ -450,7 +490,7 @@ const ContactForm = ({
 
   return (
     <section id="contact" className="bg-background">
-      <div className="container mx-auto px-4">
+      <div className="mx-auto">
         <div className="max-w-3xl mx-auto">
           {(title || subtitle) && !isSubmitted && (
             <div className="text-center mb-8">

@@ -26,6 +26,8 @@ const SituationCard = ({ situation, isSelected, onSelect }: SituationCardProps) 
   return (
     <motion.button
       variants={cardVariants}
+      type="button"
+      aria-pressed={isSelected}
       onClick={onSelect}
       className={`rounded-lg px-4 py-3 shadow-medium transition-all text-left group flex items-center gap-3 ${
         isSelected
@@ -47,9 +49,9 @@ const SituationCard = ({ situation, isSelected, onSelect }: SituationCardProps) 
       </motion.div>
 
       {/* Title */}
-      <h3 className={`text-lg font-bold ${isSelected ? "" : "text-primary"}`}>
+      <span className={`text-lg font-bold ${isSelected ? "" : "text-primary"}`}>
         {situation.title}
-      </h3>
+      </span>
     </motion.button>
   );
 };

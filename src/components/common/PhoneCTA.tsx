@@ -1,5 +1,6 @@
 import { Phone } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { PHONE_NUMBER, PHONE_TEL } from "@/lib/business";
 
 type PhoneVariant = "outline" | "solid" | "text";
 type PhoneSize = "small" | "medium" | "large";
@@ -11,9 +12,6 @@ interface PhoneCTAProps {
   className?: string;
   showIcon?: boolean;
 }
-
-const PHONE_NUMBER = "(972) 211-0909";
-const PHONE_TEL = "tel:9722110909";
 
 const sizeClasses: Record<PhoneSize, string> = {
   small: "h-12 px-4 text-sm gap-2",
@@ -57,4 +55,3 @@ const PhoneCTA = ({
 };
 
 export default PhoneCTA;
-export { PHONE_NUMBER, PHONE_TEL };

@@ -7,6 +7,17 @@ All colors MUST be HSL.
 */
 
 @layer base {
+  html {
+    /* Keep anchored sections clear of the fixed header */
+    scroll-padding-top: 4.5rem;
+  }
+
+  @media (min-width: 1024px) {
+    html {
+      scroll-padding-top: 9rem;
+    }
+  }
+
   :root {
     --background: 40 45% 97%;
     --foreground: 215 25% 15%;
@@ -27,7 +38,7 @@ All colors MUST be HSL.
 
     /* Subtle warm beige for muted sections */
     --muted: 38 30% 95%;
-    --muted-foreground: 215 15% 42%;
+    --muted-foreground: 216 13% 41%;
 
     /* Light warm accent */
     --accent: 40 60% 96%;
@@ -47,7 +58,7 @@ All colors MUST be HSL.
     --hero-gradient-end: 47 14% 25%;
     --gold: 45 95% 50%;
     --gold-light: 45 95% 95%;
-    --trust-blue: 200 60% 45%;
+    --trust-blue: 199 62% 32%;
     
     /* Warm beige for section backgrounds */
     --section-bg-light: 38 35% 96%;
@@ -159,4 +170,13 @@ All colors MUST be HSL.
     min-height: 1200px;
   }
 }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

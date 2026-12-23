@@ -4,9 +4,9 @@ import { CheckCircle2 } from "lucide-react";
 const Commitment = () => {
   const commitments = [
     "We'll treat you with respect and dignity, always",
-    "We'll provide honest offers based on real market data",
+    "We'll answer your questions about our offer",
     "We'll never pressure you to accept our offer",
-    "We'll work on your timeline, not ours",
+    "We'll work with you on a closing date",
     "We'll maintain clear communication every step of the way",
   ];
 
@@ -42,7 +42,7 @@ const Commitment = () => {
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6 }}
-            viewport={{ once: false }}
+            viewport={{ once: true }}
           >
             <h2 className="mb-6 text-primary-foreground">
               Our Commitment To You
@@ -58,7 +58,7 @@ const Commitment = () => {
               variants={containerVariants}
               initial="hidden"
               whileInView="visible"
-              viewport={{ once: false }}
+              viewport={{ once: true }}
             >
               {commitments.map((commitment, index) => (
                 <motion.div
@@ -79,14 +79,14 @@ const Commitment = () => {
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6 }}
-            viewport={{ once: false }}
+            viewport={{ once: true }}
           >
             <h3 className="text-2xl font-bold mb-4 text-secondary">
               A Note From Our Family
             </h3>
 
             <p className="text-primary-foreground/90 mb-4 leading-relaxed">
-              As a newly launched, family-run real estate investment company, our reputation means everything to us. While we're still building our early client reviews, we want to be fully transparent.
+              As a newly launched, family-run real estate investment company, our reputation means everything to us.
             </p>
 
             <div className="bg-secondary text-primary rounded-lg p-4 mb-4">
@@ -96,7 +96,7 @@ const Commitment = () => {
             </div>
 
             <p className="text-primary-foreground/90 leading-relaxed">
-              Every homeowner we meet gets: honest offers, clear explanations, respectful communication, and no pressure — ever.
+              We aim to give every homeowner clear explanations, respectful communication and no pressure.
             </p>
           </motion.div>
         </div>

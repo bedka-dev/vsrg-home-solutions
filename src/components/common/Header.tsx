@@ -1,23 +1,34 @@
-import { Phone, Menu, ChevronDown } from "lucide-react";
+import { Phone, Menu, X, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useGoToContact } from "@/hooks/use-go-to-contact";
+import { useHideOnScroll } from "@/hooks/use-hide-on-scroll";
+import { PHONE_NUMBER, PHONE_TEL } from "@/lib/business";
 import Logo from "./Logo";
 
 interface HeaderProps {
   transparent?: boolean; // If true, header starts transparent and becomes solid on scroll
+  mobileMenuOpen: boolean;
+  setMobileMenuOpen: (open: boolean) => void;
 }
 
-const Header = ({ transparent = false }: HeaderProps) => {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
+const Header = ({ transparent = false, mobileMenuOpen, setMobileMenuOpen }: HeaderProps) => {
+  const [hasScrolled, setHasScrolled] = useState(!transparent);
+  const [hasFocus, setHasFocus] = useState(false);
   const [solutionsOpen, setSolutionsOpen] = useState(false);
   const [mobileSolutionsOpen, setMobileSolutionsOpen] = useState(false);
   const solutionsRef = useRef<HTMLDivElement>(null);
   const solutionsButtonRef = useRef<HTMLButtonElement>(null);
   const location = useLocation();
   const goToContact = useGoToContact();
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const scrolledDown = useHideOnScroll();
+
+  // An open mobile menu always gets the solid background, so links stay readable over the hero
+  const isScrolled = hasScrolled || mobileMenuOpen;
+  // Mobile only (see lg: override below). Never hide while the menu is open or keyboard focus is inside.
+  const isHidden = scrolledDown && !mobileMenuOpen && !hasFocus;
 
   const isActive = (path: string) => location.pathname === path;
   const isSolutionsActive = () => ['/challenges', '/how-it-works', '/locations'].includes(location.pathname);
@@ -26,15 +37,16 @@ const Header = ({ transparent = false }: HeaderProps) => {
   // Add scroll listener to change header background (only if transparent mode)
   useEffect(() => {
     if (!transparent) {
-      setIsScrolled(true); // Always show solid background
+      setHasScrolled(true); // Always show solid background
       return;
     }
 
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+      setHasScrolled(window.scrollY > 50);
     };
 
-    window.addEventListener("scroll", handleScroll);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, [transparent]);
 
@@ -65,25 +77,44 @@ const Header = ({ transparent = false }: HeaderProps) => {
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, [solutionsOpen]);
 
+  // Close the mobile menu on Escape and return focus to its button
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMobileMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [mobileMenuOpen, setMobileMenuOpen]);
+
   return (
-    <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+    <header
+      onFocus={(event) => setHasFocus(event.target.matches(":focus-visible"))}
+      onBlur={() => setHasFocus(false)}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 motion-reduce:transition-none lg:translate-y-0 ${
+      isHidden ? '-translate-y-full' : 'translate-y-0'
+    } ${
       isScrolled 
         ? 'bg-background/95 backdrop-blur border-b border-border shadow-lg' 
         : 'bg-transparent'
     }`}>
       <div className="container mx-auto px-4">
-        {/* Top bar with phone */}
-        {/* Company name is hidden below md (the logo already shows it); phone never wraps */}
-        <div className={`flex flex-col items-start gap-1 sm:flex-row sm:items-center sm:justify-between py-3 border-b transition-colors ${
+        {/* Top bar with phone (desktop only; on mobile the phone is an icon beside the menu button) */}
+        <div className={`hidden lg:flex items-center justify-between py-3 border-b transition-colors ${
           isScrolled ? 'border-border' : 'border-transparent'
         }`}>
-          <div className={`hidden md:block text-sm font-semibold whitespace-nowrap transition-colors ${
+          <div className={`text-sm font-semibold whitespace-nowrap transition-colors ${
             isScrolled ? 'text-muted-foreground' : 'text-primary-foreground'
           }`}>
             Victory Springs Realty Group
           </div>
           <a 
-            href="tel:9722110909" 
+            href={PHONE_TEL} 
             className={`flex items-center gap-2 font-semibold whitespace-nowrap transition-colors ${
               isScrolled 
                 ? 'text-primary hover:text-secondary' 
@@ -91,19 +122,19 @@ const Header = ({ transparent = false }: HeaderProps) => {
             }`}
           >
             <Phone className="h-4 w-4" aria-hidden="true" />
-            <span>(972) 211-0909</span>
+            <span>{PHONE_NUMBER}</span>
           </a>
         </div>
 
         {/* Main navigation */}
-        <div className="flex items-center justify-between py-4">
+        <div className="flex items-center justify-between py-2 lg:py-4">
           {/* Logo - fixed width for centering */}
-          <div className="flex items-center gap-2 w-48">
-            <Logo variant={isScrolled ? 'dark' : 'light'} className="h-10 md:h-12" />
+          <div className="flex items-center gap-2 lg:w-48">
+            <Logo variant={isScrolled ? 'dark' : 'light'} className="h-9 lg:h-12" />
           </div>
 
           {/* Desktop Navigation - Centered */}
-          <nav aria-label="Main" className="hidden md:flex items-center justify-center gap-8">
+          <nav aria-label="Main" className="hidden lg:flex items-center justify-center gap-8">
             <Link
               to="/"
               className={`transition-colors font-medium pb-1 ${
@@ -187,18 +218,29 @@ const Header = ({ transparent = false }: HeaderProps) => {
           </nav>
 
           {/* Button container - fixed width matching logo for centering */}
-          <div className="flex items-center justify-end gap-4 w-48">
+          <div className="flex items-center justify-end gap-1 lg:gap-4 lg:w-48">
             <Button
-              className="hidden md:inline-flex bg-secondary text-secondary-foreground hover:bg-secondary/90 font-semibold"
+              className="hidden lg:inline-flex bg-secondary text-secondary-foreground hover:bg-secondary/90 font-semibold"
               onClick={goToContact}
             >
-              Get My Cash Offer
+              Request a Cash Offer
             </Button>
             
+            <a
+              href={PHONE_TEL}
+              aria-label={`Call ${PHONE_NUMBER}`}
+              className={`lg:hidden inline-flex h-11 w-11 items-center justify-center rounded-md transition-colors ${
+                isScrolled ? 'text-foreground' : 'text-primary-foreground'
+              }`}
+            >
+              <Phone className="h-5 w-5" aria-hidden="true" />
+            </a>
+
             <Button
+              ref={menuButtonRef}
               variant="ghost"
               size="icon"
-              className={`md:hidden transition-colors ${
+              className={`lg:hidden h-11 w-11 [&_svg]:size-6 transition-colors ${
                 isScrolled ? 'text-foreground' : 'text-primary-foreground'
               }`}
               aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
@@ -206,19 +248,19 @@ const Header = ({ transparent = false }: HeaderProps) => {
               aria-controls="mobile-nav"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             >
-              <Menu className="h-6 w-6" aria-hidden="true" />
+              {mobileMenuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
             </Button>
           </div>
         </div>
 
         {/* Mobile Navigation */}
         {mobileMenuOpen && (
-          <nav id="mobile-nav" aria-label="Mobile" className={`md:hidden py-4 border-t space-y-4 ${
-            isScrolled ? 'border-border bg-background/95' : 'border-primary-foreground/20 bg-black/40'
+          <nav id="mobile-nav" aria-label="Mobile" className={`lg:hidden max-h-[calc(100dvh-3.75rem)] overflow-y-auto py-3 border-t space-y-1 ${
+            isScrolled ? 'border-border' : 'border-primary-foreground/20'
           }`}>
             <Link
               to="/"
-              className={`block transition-colors font-medium ${
+              className={`block py-2.5 transition-colors font-medium ${
                 isScrolled
                   ? 'text-foreground hover:text-primary'
                   : 'text-primary-foreground hover:text-secondary'
@@ -229,7 +271,7 @@ const Header = ({ transparent = false }: HeaderProps) => {
             </Link>
             <Link
               to="/about"
-              className={`block transition-colors font-medium ${
+              className={`block py-2.5 transition-colors font-medium ${
                 isScrolled
                   ? 'text-foreground hover:text-primary'
                   : 'text-primary-foreground hover:text-secondary'
@@ -244,7 +286,7 @@ const Header = ({ transparent = false }: HeaderProps) => {
                 aria-expanded={mobileSolutionsOpen}
                 aria-controls="mobile-solutions-menu"
                 onClick={() => setMobileSolutionsOpen(!mobileSolutionsOpen)}
-                className={`flex items-center gap-1 transition-colors font-medium w-full ${
+                className={`flex items-center gap-1 py-2.5 transition-colors font-medium w-full ${
                   isScrolled
                     ? 'text-foreground hover:text-primary'
                     : 'text-primary-foreground hover:text-secondary'
@@ -254,10 +296,10 @@ const Header = ({ transparent = false }: HeaderProps) => {
                 <ChevronDown aria-hidden="true" className={`h-4 w-4 transition-transform ${mobileSolutionsOpen ? 'rotate-180' : ''}`} />
               </button>
               {mobileSolutionsOpen && (
-                <div id="mobile-solutions-menu" className="pl-4 mt-2 space-y-2">
+                <div id="mobile-solutions-menu" className="pl-4 space-y-1">
                   <Link
                     to="/challenges"
-                    className={`block transition-colors font-medium ${
+                    className={`block py-2.5 transition-colors font-medium ${
                       isScrolled
                         ? 'text-foreground hover:text-primary'
                         : 'text-primary-foreground hover:text-secondary'
@@ -268,7 +310,7 @@ const Header = ({ transparent = false }: HeaderProps) => {
                   </Link>
                   <Link
                     to="/how-it-works"
-                    className={`block transition-colors font-medium ${
+                    className={`block py-2.5 transition-colors font-medium ${
                       isScrolled
                         ? 'text-foreground hover:text-primary'
                         : 'text-primary-foreground hover:text-secondary'
@@ -279,7 +321,7 @@ const Header = ({ transparent = false }: HeaderProps) => {
                   </Link>
                   <Link
                     to="/locations"
-                    className={`block transition-colors font-medium ${
+                    className={`block py-2.5 transition-colors font-medium ${
                       isScrolled
                         ? 'text-foreground hover:text-primary'
                         : 'text-primary-foreground hover:text-secondary'
@@ -293,7 +335,7 @@ const Header = ({ transparent = false }: HeaderProps) => {
             </div>
             <Link
               to="/contact"
-              className={`block transition-colors font-medium ${
+              className={`block py-2.5 transition-colors font-medium ${
                 isScrolled
                   ? 'text-foreground hover:text-primary'
                   : 'text-primary-foreground hover:text-secondary'
@@ -309,7 +351,7 @@ const Header = ({ transparent = false }: HeaderProps) => {
                 goToContact();
               }}
             >
-              Get My Cash Offer
+              Request a Cash Offer
             </Button>
           </nav>
         )}

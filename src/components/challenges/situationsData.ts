@@ -1,24 +1,22 @@
-import { AlertCircle, Home, Heart, Truck, Wrench, LucideIcon } from "lucide-react";
+import { AlertCircle, Home, Heart, Truck, Wrench, KeyRound, LucideIcon } from "lucide-react";
 
 // Import the images
-import foreclosureImg from "@/assets/challenges/foreclosure.jpg";
-import inheritedImg from "@/assets/challenges/inherited.jpg";
-import relocateImg from "@/assets/challenges/relocate.jpg";
-import divorceImg from "@/assets/challenges/divorce-meeting.jpg";
+import foreclosureImg from "@/assets/challenges/foreclosure.webp";
+import inheritedImg from "@/assets/challenges/inherited.webp";
+import relocateImg from "@/assets/challenges/relocate.webp";
+import divorceImg from "@/assets/challenges/divorce-meeting.webp";
 
 export interface Situation {
   id: string;
   icon: LucideIcon;
   title: string;
-  shortDescription: string;
   image: string | null;
   imageAlt: string;
   subtitle: string;
   fullTitle: string;
-  stat: string;
+  stat?: string;
   challenge: string;
   solution: string[];
-  cta: string;
 }
 
 export const situations: Situation[] = [
@@ -26,27 +24,22 @@ export const situations: Situation[] = [
     id: "foreclosure",
     icon: AlertCircle,
     title: "Facing Foreclosure?",
-    shortDescription: "Looming auction dates and potential credit damage can be...",
     image: foreclosureImg,
     imageAlt: "Family stressed about foreclosure",
-    subtitle: "Stop Foreclosure — We Can Help",
+    subtitle: "Thinking About Selling Before Foreclosure?",
     fullTitle: "Facing Foreclosure or Pre-Foreclosure",
-    stat: "39% of DFW families are at risk of losing their home",
-    challenge: `In the Dallas-Fort Worth area, one in four homeowners is behind on mortgage payments. If you're facing foreclosure, every day counts. A foreclosure doesn't just affect your credit score—it can impact your ability to rent, buy, or finance for years to come. The process is stressful, costly, and can feel impossible to stop once it starts.`,
+    challenge: `Falling behind on a mortgage is stressful, and the dates can come up fast. Selling the house is one option some homeowners consider. It isn't right for everyone, so it helps to look at all of your choices early.`,
     solution: [
-      "We can close quickly—often before the foreclosure sale date",
-      "Our cash offer may help you avoid a foreclosure on your permanent record",
-      "You walk away with cash instead of losing everything",
-      "We handle all paperwork and work directly with your lender if needed",
-      "No waiting for buyer financing or inspections"
+      "Tell us your sale date when we first talk. We can't promise to close before it",
+      "Your loan servicer, a HUD-approved housing counselor or an attorney can explain your other options",
+      "Your mortgage, liens, back taxes and any costs you agree to pay come out of the sale price at closing",
+      "No repairs, staging or open houses"
     ],
-    cta: "Get Help Now — Request Your Cash Offer",
   },
   {
     id: "inherited",
     icon: Home,
     title: "Inherited a Property?",
-    shortDescription: "Unexpected taxes, maintenance, and family disagreements can tu...",
     image: inheritedImg,
     imageAlt: "Family dealing with inherited property complexity",
     subtitle: "Inherited a House You Don't Want?",
@@ -56,57 +49,45 @@ export const situations: Situation[] = [
     solution: [
       "We buy inherited houses in any condition—no repairs needed",
       "No need to clean out belongings, stage, or maintain the property",
-      "We work directly with multiple heirs, executors, and attorneys",
-      "Fast closing lets you settle the estate and move forward",
-      "We handle all details so you can focus on what matters"
+      "Tell us who inherited the house and where probate stands, and we'll explain the next step",
+      "We'll talk through a closing date that fits the estate's timeline",
     ],
-    cta: "Sell Your Inherited Property — Get Your Offer",
   },
   {
     id: "divorce",
     icon: Heart,
     title: "Going Through Divorce?",
-    shortDescription: "Separating assets shouldn't add to the emotional toll. We offer a...",
     image: divorceImg,
     imageAlt: "Professional meeting about divorce settlement",
     subtitle: "Simplify Your Divorce Settlement",
     fullTitle: "Going Through a Divorce",
-    stat: "Home sale disputes complicate 60% of divorce proceedings",
-    challenge: `Divorce is already stressful without the added complexity of selling a shared home. You may disagree on repairs, pricing, or timeline. Traditional sales take 60-90 days, extending the emotional and financial burden. Meanwhile, both parties are tied to the property, and every decision requires agreement from someone you may not want to negotiate with.`,
+    challenge: `Divorce is already stressful without the added complexity of selling a shared home. You may disagree on repairs, pricing, or timeline. Meanwhile, both parties are tied to the property, and every decision requires agreement from someone you may not want to negotiate with.`,
     solution: [
-      "Fast, fair cash offers so you can divide assets and move forward",
-      "We work with both parties and attorneys—no need to agree on everything",
-      "No disputes over repairs, staging, or listing price",
-      "Close in 7-14 days instead of waiting months",
-      "Stop being tied to a shared property during proceedings"
+      "A no-obligation cash offer you can review together",
+      "We can talk with both of you and your attorneys, so everyone hears the same offer",
+      "We'll talk through a closing date that works with your proceedings",
+      "No repairs, staging or open houses to agree on"
     ],
-    cta: "Simplify Your Divorce — Get Your Cash Offer",
   },
   {
     id: "relocate",
     icon: Truck,
     title: "Relocating Quickly?",
-    shortDescription: "New job or lifestyle change? Don't let an unsold house hold you back.",
     image: relocateImg,
     imageAlt: "Man excited about quick relocation",
     subtitle: "Relocating for Work or Family?",
     fullTitle: "Need to Relocate Quickly",
-    stat: "DFW's rapidly growing job market means relocation is common",
-    challenge: `Whether it's a job transfer, military deployment, or a family emergency, sometimes you need to move fast. Traditional real estate takes 60-90+ days. You can't wait that long—you need to sell now. Most buyers need financing and inspections, which adds weeks or months to the process.`,
+    challenge: `Whether it's a job transfer, military deployment, or a family emergency, sometimes you need to move fast. Listing a house, keeping it ready for showings and waiting on a buyer can be hard to manage from another city.`,
     solution: [
-      "Close in as few as 7 days—not months",
-      "No waiting for buyer financing or appraisals",
+      "Closing in as few as two weeks, depending on title work",
       "Sell as-is—no repairs, cleaning, or preparation needed",
-      "Flexible closing dates that match your move timeline",
-      "Certainty instead of hoping a buyer's financing falls through"
+      "Flexible closing dates to fit your move"
     ],
-    cta: "Relocate Without the Stress — Get Your Offer",
   },
   {
     id: "repairs",
     icon: Wrench,
     title: "House Needs Major Repairs?",
-    shortDescription: "Foundation issues, water damage, or outdated systems? We buy as...",
     image: null,
     imageAlt: "",
     subtitle: "Selling a Home That Needs Work",
@@ -116,30 +97,23 @@ export const situations: Situation[] = [
     solution: [
       "We buy homes in any condition—no repairs needed",
       "No need for expensive inspections or contractor estimates",
-      "We handle all repairs and renovations after closing",
       "Sell as-is and move on without the hassle",
-      "Fast, fair offers even with significant issues"
+      "Tell us what needs work, and we'll take it into account in our offer"
     ],
-    cta: "Sell As-Is — Get Your Offer",
   },
   {
     id: "landlord",
-    icon: AlertCircle,
+    icon: KeyRound,
     title: "Tired Landlord?",
-    shortDescription: "Bad tenants, late rent, and constant calls? Cash out your...",
     image: null,
     imageAlt: "",
     subtitle: "Landlord Burnout? We Can Help",
     fullTitle: "Tired Landlord?",
-    stat: "Property management stress affects 40% of landlords",
     challenge: `Being a landlord sounds passive, but it's anything but. Bad tenants, late payments, emergency repairs at 2 AM, eviction processes, and constant headaches drain your time and energy. You're trapped with a property that's more trouble than it's worth, but selling traditionally means dealing with tenant issues and a slow sale process.`,
     solution: [
-      "We buy rental properties—tenant issues are our problem now",
-      "Fast closing means you're out of the landlord business quickly",
-      "No need to worry about evictions or tenant disputes",
-      "We handle everything including tenant relocation",
-      "Fair offers even with problem tenants or delinquent rent"
+      "We buy rental properties",
+      "No need to repair or update the rental first",
+      "Tell us about your lease and tenants, and we'll explain how a sale could work"
     ],
-    cta: "Exit Landlord Life — Get Your Offer",
   },
 ];

@@ -21,7 +21,7 @@ const sizeClasses: Record<CTASize, string> = {
 };
 
 const PrimaryCTA = ({
-  text = "Get My Cash Offer",
+  text = "Request a Cash Offer",
   size = "medium",
   showArrow = true,
   onClick,
